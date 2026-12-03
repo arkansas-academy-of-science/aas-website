@@ -1,13 +1,12 @@
 {
   "history": "Founded in 1917 in Little Rock, the Arkansas Academy of Science was established to promote scientific research, encourage collaboration among scientists and educators, and disseminate scientific knowledge throughout Arkansas.\n\nFor more than a century, the Academy has rotated its Annual Meeting across colleges and universities statewide and published the Journal of the Arkansas Academy of Science (JAAS), providing an enduring record of regional scientific discovery and a launchpad for student researchers.",
   "bylawsSummary": "The Academy is governed by an elected Executive Committee and guided by its Constitution and Bylaws, which define membership categories, officer elections, annual business meeting procedures, and editorial oversight of JAAS.",
-  "bylawsPdf": "",
   "executiveCommittee": [
     {
       "role": "President",
-      "name": "Dr. President Name",
-      "institution": "Host / Member University",
-      "email": "president@arkansasacademyofscience.org"
+      "name": "Dr. Vinay Raj",
+      "institution": "University of Arkansas Pine Bluff ",
+      "email": "rajv@uapb.edu"
     },
     {
       "role": "President-Elect",
