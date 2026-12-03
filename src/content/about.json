@@ -9,6 +9,12 @@
       "email": "rajv@uapb.edu"
     },
     {
+      "role": "Vice President",
+      "name": "Dr. James Hyde",
+      "institution": "Southern Arkansas University ",
+      "email": "JRHyde@saumag.edu"
+    },
+    {
       "role": "President-Elect",
       "name": "Dr. President-Elect Name",
       "institution": "Member University",
@@ -30,13 +36,7 @@
       "role": "Webmaster",
       "name": "Dr. Rami Alroobi",
       "institution": "Southern Arkansas University",
-      "email": "webmaster@arkansasacademyofscience.org"
-    },
-    {
-      "role": "Vice President",
-      "name": "Dr. James Hyde",
-      "institution": "Southern Arkansas University ",
-      "email": "JRHyde@saumag.edu"
+      "email": "rmalroobi@saumag.edu"
     }
   ],
   "sectionChairs": [
