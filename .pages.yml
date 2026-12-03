@@ -1,0 +1,302 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  # 1. Global Site Settings
+  - name: site
+    label: Site Settings
+    type: file
+    path: src/content/site.json
+    fields:
+      - name: organizationName
+        label: Organization Name
+        type: string
+        required: true
+      - name: foundedYear
+        label: Founded Year
+        type: number
+      - name: contactEmail
+        label: Contact Email
+        type: string
+      - name: scholarworksUrl
+        label: JAAS ScholarWorks URL
+        type: string
+      - name: footerNote
+        label: Footer Tagline / Mission Note
+        type: text
+
+  # 2. Homepage Content
+  - name: home
+    label: Homepage
+    type: file
+    path: src/content/home.json
+    fields:
+      - name: heroBadge
+        label: Hero Eyebrow Text
+        type: string
+        description: Short label above the main headline (e.g., "Founded 1917 • Advancing Science in Arkansas")
+      - name: heroTitle
+        label: Hero Headline
+        type: string
+        required: true
+      - name: heroSubtitle
+        label: Hero Subtitle
+        type: text
+      - name: overviewHeading
+        label: Academy Overview Heading
+        type: string
+      - name: overviewBody
+        label: Academy Overview Text
+        type: text
+      - name: journalHighlightTitle
+        label: Journal Callout Title
+        type: string
+      - name: journalHighlightText
+        label: Journal Callout Description
+        type: text
+      - name: quickStats
+        label: Key Statistics
+        type: object
+        list: true
+        fields:
+          - name: value
+            label: Value (e.g., "1917", "78+")
+            type: string
+          - name: label
+            label: Label (e.g., "Year Founded", "Published Volumes")
+            type: string
+
+  # 3. Upcoming Annual Meeting
+  - name: upcoming-meeting
+    label: Upcoming Annual Meeting
+    type: file
+    path: src/content/upcoming-meeting.json
+    fields:
+      - name: edition
+        label: Meeting Edition
+        type: string
+        description: e.g., "110th Annual Meeting"
+        required: true
+      - name: year
+        label: Year
+        type: number
+        required: true
+      - name: hostUniversity
+        label: Host University
+        type: string
+        required: true
+      - name: location
+        label: City & State
+        type: string
+      - name: dates
+        label: Conference Dates
+        type: string
+        description: e.g., "April 10–11, 2026"
+      - name: abstractDeadline
+        label: Abstract Submission Deadline
+        type: string
+      - name: registrationDeadline
+        label: Early Registration Deadline
+        type: string
+      - name: registerUrl
+        label: Registration Link (URL)
+        type: string
+      - name: abstractUrl
+        label: Abstract Submission Link (URL)
+        type: string
+      - name: scheduleUrl
+        label: Schedule / Program Link (URL or uploaded PDF)
+        type: string
+      - name: keynoteSpeaker
+        label: Keynote Speaker Name & Affiliation
+        type: string
+      - name: keynoteTitle
+        label: Keynote Talk Title
+        type: string
+      - name: overview
+        label: Meeting Overview
+        type: text
+      - name: studentAwards
+        label: Student Presentation Awards Info
+        type: text
+
+  # 4. Past Meetings Archive (One Markdown file per year)
+  - name: past-meetings
+    label: Past Meetings Archive
+    type: collection
+    path: src/content/past-meetings
+    filename: "{fields.year}.md"
+    view:
+      fields: [year, hostUniversity, location]
+      primary: year
+      sort: [year]
+      default:
+        sort: year
+        order: desc
+    fields:
+      - name: year
+        label: Year
+        type: number
+        required: true
+      - name: edition
+        label: Edition (e.g., "109th Annual Meeting")
+        type: string
+      - name: hostUniversity
+        label: Host University
+        type: string
+        required: true
+      - name: location
+        label: Location
+        type: string
+      - name: dates
+        label: Dates
+        type: string
+      - name: programPdf
+        label: Archived Program PDF
+        type: file
+      - name: body
+        label: Meeting Highlights & Notes
+        type: rich-text
+
+  # 5. Journal (JAAS)
+  - name: journal
+    label: Journal (JAAS)
+    type: file
+    path: src/content/journal.json
+    fields:
+      - name: title
+        label: Page Title
+        type: string
+      - name: overview
+        label: Journal Overview
+        type: text
+      - name: scholarworksUrl
+        label: ScholarWorks Archive URL
+        type: string
+      - name: editorName
+        label: Managing Editor
+        type: string
+      - name: editorEmail
+        label: Editorial Contact Email
+        type: string
+      - name: submissionGuidelines
+        label: Submission Guidelines
+        type: rich-text
+      - name: featuredVolumes
+        label: Recent / Featured Volumes
+        type: object
+        list: true
+        fields:
+          - name: volume
+            label: Volume Number (e.g., "Volume 79")
+            type: string
+          - name: year
+            label: Publication Year
+            type: number
+          - name: url
+            label: Direct ScholarWorks URL
+            type: string
+
+  # 6. Membership & Awards
+  - name: membership
+    label: Membership & Awards
+    type: file
+    path: src/content/membership.json
+    fields:
+      - name: intro
+        label: Membership Introduction
+        type: text
+      - name: tiers
+        label: Membership Tiers
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Tier Name
+            type: string
+            required: true
+          - name: price
+            label: Price (e.g., "$30 / year")
+            type: string
+            required: true
+          - name: description
+            label: Short Description
+            type: text
+          - name: featured
+            label: Highlight Card
+            type: boolean
+          - name: paymentUrl
+            label: Payment Link (URL)
+            type: string
+      - name: awards
+        label: Student & Faculty Awards
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Award Name
+            type: string
+          - name: eligibility
+            label: Eligibility (e.g., "Undergraduate & Graduate Students")
+            type: string
+          - name: description
+            label: Award Details
+            type: text
+          - name: deadline
+            label: Nomination / Application Deadline
+            type: string
+
+  # 7. About & Officers
+  - name: about
+    label: About & Officers
+    type: file
+    path: src/content/about.json
+    fields:
+      - name: history
+        label: Academy History (Founded 1917)
+        type: rich-text
+      - name: bylawsSummary
+        label: Bylaws Summary
+        type: text
+      - name: bylawsPdf
+        label: Full Bylaws PDF
+        type: file
+      - name: executiveCommittee
+        label: Executive Committee
+        type: object
+        list: true
+        fields:
+          - name: role
+            label: Office / Title
+            type: string
+            required: true
+          - name: name
+            label: Full Name
+            type: string
+            required: true
+          - name: institution
+            label: Institution
+            type: string
+          - name: email
+            label: Email
+            type: string
+      - name: sectionChairs
+        label: Section Chairs
+        type: object
+        list: true
+        fields:
+          - name: section
+            label: Scientific Section
+            type: string
+            required: true
+          - name: name
+            label: Chair Name
+            type: string
+            required: true
+          - name: institution
+            label: Institution
+            type: string
+          - name: email
+            label: Email
+            type: string

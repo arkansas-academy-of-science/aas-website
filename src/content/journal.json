@@ -1,0 +1,25 @@
+{
+  "title": "Journal of the Arkansas Academy of Science (JAAS)",
+  "overview": "The Journal of the Arkansas Academy of Science is a peer-reviewed, open-access annual journal publishing original research articles and general notes across all branches of science, with emphasis on work conducted in or relevant to Arkansas.",
+  "scholarworksUrl": "https://scholarworks.uark.edu/jaas/",
+  "editorName": "Dr. Managing Editor Name",
+  "editorEmail": "editor@arkansasacademyofscience.org",
+  "submissionGuidelines": "1. Eligibility: Manuscripts based on research presented at the Annual Meeting (as well as independent submissions relevant to Arkansas science) are welcome.\n\n2. Format: Submit manuscripts as Microsoft Word (.docx) or LaTeX-generated PDF files with high-resolution figures (300 DPI minimum). Follow standard JAAS citation and section formatting.\n\n3. Peer Review: All submissions undergo double-blind peer review coordinated by the relevant Section Editor.\n\n4. Open Access: Published articles are freely available worldwide through ScholarWorks at the University of Arkansas.",
+  "featuredVolumes": [
+    {
+      "volume": "Volume 79",
+      "year": 2025,
+      "url": "https://scholarworks.uark.edu/jaas/vol79/"
+    },
+    {
+      "volume": "Volume 78",
+      "year": 2024,
+      "url": "https://scholarworks.uark.edu/jaas/vol78/"
+    },
+    {
+      "volume": "Volume 77",
+      "year": 2023,
+      "url": "https://scholarworks.uark.edu/jaas/vol77/"
+    }
+  ]
+}

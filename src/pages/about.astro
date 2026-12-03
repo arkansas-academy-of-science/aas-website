@@ -1,0 +1,111 @@
+---
+import Layout from '../layouts/Layout.astro';
+import about from '../content/about.json';
+---
+
+<Layout title="About & Officers" description="History of the Arkansas Academy of Science (founded 1917), bylaws, Executive Committee, and Section Chairs.">
+  <!-- Header -->
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+      <p class="text-xs font-bold uppercase tracking-wider text-[#9D2235]">Governance &amp; Heritage</p>
+      <h1 class="mt-2 font-serif text-3xl font-bold text-slate-900 sm:text-4xl">
+        About the Academy
+      </h1>
+      <p class="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">
+        Promoting scientific collaboration, peer-reviewed scholarship, and STEM education across Arkansas since 1917.
+      </p>
+    </div>
+  </section>
+
+  <!-- History & Bylaws -->
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-12">
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:col-span-7">
+        <h2 class="font-serif text-2xl font-bold text-slate-900">Academy History</h2>
+        <div class="mt-4 whitespace-pre-line text-sm leading-relaxed text-slate-700">
+          {about.history}
+        </div>
+      </div>
+
+      <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:col-span-5">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-slate-900">Constitution &amp; Bylaws</h2>
+          <p class="mt-4 text-sm leading-relaxed text-slate-600">
+            {about.bylawsSummary}
+          </p>
+        </div>
+
+        {about.bylawsPdf && (
+          <a
+            href={about.bylawsPdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors"
+          >
+            Download Full Bylaws (PDF) &nearr;
+          </a>
+        )}
+      </div>
+    </div>
+
+    <!-- Executive Committee Directory -->
+    <div class="mt-16">
+      <h2 class="font-serif text-2xl font-bold text-slate-900">Executive Committee</h2>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {about.executiveCommittee.map((officer) => (
+          <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#9D2235]">{officer.role}</p>
+            <h3 class="mt-1 font-serif text-lg font-bold text-slate-900">{officer.name}</h3>
+            <p class="mt-1 text-sm text-slate-600">{officer.institution}</p>
+            {officer.email && (
+              <a
+                href={`mailto:${officer.email}`}
+                class="mt-3 inline-block text-xs font-medium text-slate-500 hover:text-[#9D2235] transition-colors"
+              >
+                {officer.email}
+              </a>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Section Chairs Table -->
+    <div class="mt-16">
+      <h2 class="font-serif text-2xl font-bold text-slate-900">Section Chairs</h2>
+      <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+          <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-600">
+            <tr>
+              <th scope="col" class="px-6 py-3.5">Scientific Section</th>
+              <th scope="col" class="px-6 py-3.5">Chair</th>
+              <th scope="col" class="px-6 py-3.5">Institution</th>
+              <th scope="col" class="px-6 py-3.5">Contact</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            {about.sectionChairs.map((chair) => (
+              <tr class="hover:bg-slate-50/70">
+                <td class="px-6 py-4 font-semibold text-slate-900">{chair.section}</td>
+                <td class="px-6 py-4 text-slate-800">{chair.name}</td>
+                <td class="px-6 py-4 text-slate-600">{chair.institution}</td>
+                <td class="px-6 py-4">
+                  {chair.email ? (
+                    <a
+                      href={`mailto:${chair.email}`}
+                      class="font-medium text-[#9D2235] hover:underline"
+                    >
+                      {chair.email}
+                    </a>
+                  ) : (
+                    <span class="text-slate-400">&mdash;</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</Layout>

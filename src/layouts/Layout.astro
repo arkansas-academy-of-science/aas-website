@@ -1,0 +1,190 @@
+---
+import '../styles/global.css';
+import site from '../content/site.json';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Advancing scientific research, education, and collaboration across Arkansas since 1917.',
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/meetings', label: 'Annual Meeting' },
+  { href: '/journal', label: 'Journal (JAAS)' },
+  { href: '/membership', label: 'Membership & Awards' },
+  { href: '/about', label: 'About & Officers' },
+];
+
+const isActive = (href: string) => {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+};
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title} | {site.organizationName}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-slate-50 text-slate-900 antialiased">
+    <!-- Accessibility Skip Link -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#9D2235] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Skip to main content
+    </a>
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+        <!-- Brand -->
+        <a href="/" class="flex items-center gap-3 group">
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#9D2235] font-serif text-lg font-bold text-white shadow-sm">
+            AAS
+          </div>
+          <div>
+            <span class="block font-serif text-base font-bold leading-tight text-slate-900 group-hover:text-[#9D2235] transition-colors sm:text-lg">
+              {site.organizationName}
+            </span>
+            <span class="block text-xs font-medium tracking-wide text-slate-500 uppercase">
+              Est. {site.foundedYear}
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Main navigation" class="hidden md:flex md:items-center md:gap-1">
+          {navLinks.map((link) => (
+            <a
+              href={link.href}
+              aria-current={isActive(link.href) ? 'page' : undefined}
+              class:list={[
+                'rounded-md px-3.5 py-2 text-sm font-medium transition-colors',
+                isActive(link.href)
+                  ? 'bg-[#9D2235]/10 text-[#9D2235] font-semibold'
+                  : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900',
+              ]}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          class="inline-flex items-center justify-center rounded-md p-2 text-slate-700 hover:bg-slate-100 md:hidden"
+        >
+          <span class="sr-only">Open navigation menu</span>
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Panel -->
+      <nav
+        id="mobile-menu"
+        aria-label="Mobile navigation"
+        class="hidden border-t border-slate-200 bg-white px-4 pb-4 pt-2 md:hidden"
+      >
+        <div class="flex flex-col space-y-1">
+          {navLinks.map((link) => (
+            <a
+              href={link.href}
+              aria-current={isActive(link.href) ? 'page' : undefined}
+              class:list={[
+                'rounded-md px-3 py-2.5 text-base font-medium',
+                isActive(link.href)
+                  ? 'bg-[#9D2235]/10 text-[#9D2235] font-semibold'
+                  : 'text-slate-700 hover:bg-slate-100',
+              ]}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Page Content -->
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-16 border-t border-slate-200 bg-slate-900 text-slate-300">
+      <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
+        <div>
+          <h2 class="font-serif text-lg font-bold text-white">{site.organizationName}</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            {site.footerNote}
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-white">Quick Links</h3>
+          <ul class="mt-3 space-y-2 text-sm">
+            {navLinks.map((link) => (
+              <li>
+                <a href={link.href} class="hover:text-white transition-colors">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-white">Resources & Contact</h3>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li>
+              <a
+                href={site.scholarworksUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-white transition-colors"
+              >
+                JAAS on ScholarWorks &rarr;
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${site.contactEmail}`} class="hover:text-white transition-colors">
+                {site.contactEmail}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-800 py-5 text-center text-xs text-slate-500">
+        &copy; {new Date().getFullYear()} {site.organizationName}. All rights reserved.
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      btn?.addEventListener('click', () => {
+        const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!isExpanded));
+        menu?.classList.toggle('hidden');
+      });
+    </script>
+  </body>
+</html>

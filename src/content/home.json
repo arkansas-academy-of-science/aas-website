@@ -1,0 +1,15 @@
+{
+  "heroBadge": "Founded 1917 • Advancing Science in Arkansas",
+  "heroTitle": "Connecting Arkansas Scientists, Educators, and Students",
+  "heroSubtitle": "The Arkansas Academy of Science fosters original scientific research, publishes peer-reviewed scholarship, and hosts the state's premier multidisciplinary annual conference.",
+  "overviewHeading": "A Century of Scientific Discovery in Arkansas",
+  "overviewBody": "Founded in 1917, the Arkansas Academy of Science brings together faculty, undergraduate and graduate students, and industry researchers across biological, physical, mathematical, and environmental sciences. Through our annual meeting and open-access journal, we support the next generation of Arkansas scientists.",
+  "journalHighlightTitle": "Journal of the Arkansas Academy of Science (JAAS)",
+  "journalHighlightText": "Peer-reviewed, open-access research articles and general notes covering all scientific disciplines relevant to Arkansas and the surrounding region, archived permanently on ScholarWorks.",
+  "quickStats": [
+    { "value": "1917", "label": "Year Founded" },
+    { "value": "78+", "label": "Journal Volumes" },
+    { "value": "100%", "label": "Open Access" },
+    { "value": "20+", "label": "Partner Institutions" }
+  ]
+}

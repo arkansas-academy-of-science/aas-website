@@ -1,0 +1,63 @@
+{
+  "history": "Founded in 1917 in Little Rock, the Arkansas Academy of Science was established to promote scientific research, encourage collaboration among scientists and educators, and disseminate scientific knowledge throughout Arkansas.\n\nFor more than a century, the Academy has rotated its Annual Meeting across colleges and universities statewide and published the Journal of the Arkansas Academy of Science (JAAS), providing an enduring record of regional scientific discovery and a launchpad for student researchers.",
+  "bylawsSummary": "The Academy is governed by an elected Executive Committee and guided by its Constitution and Bylaws, which define membership categories, officer elections, annual business meeting procedures, and editorial oversight of JAAS.",
+  "bylawsPdf": "",
+  "executiveCommittee": [
+    {
+      "role": "President",
+      "name": "Dr. President Name",
+      "institution": "Host / Member University",
+      "email": "president@arkansasacademyofscience.org"
+    },
+    {
+      "role": "President-Elect",
+      "name": "Dr. President-Elect Name",
+      "institution": "Member University",
+      "email": "president-elect@arkansasacademyofscience.org"
+    },
+    {
+      "role": "Secretary",
+      "name": "Dr. Secretary Name",
+      "institution": "Member University",
+      "email": "secretary@arkansasacademyofscience.org"
+    },
+    {
+      "role": "Treasurer",
+      "name": "Dr. Treasurer Name",
+      "institution": "Member University",
+      "email": "treasurer@arkansasacademyofscience.org"
+    },
+    {
+      "role": "Webmaster",
+      "name": "Dr. Rami Alroobi",
+      "institution": "Southern Arkansas University",
+      "email": "webmaster@arkansasacademyofscience.org"
+    }
+  ],
+  "sectionChairs": [
+    {
+      "section": "Biology & Environmental Science",
+      "name": "Dr. Section Chair Name",
+      "institution": "Arkansas State University",
+      "email": "biology@arkansasacademyofscience.org"
+    },
+    {
+      "section": "Chemistry & Biochemistry",
+      "name": "Dr. Section Chair Name",
+      "institution": "University of Central Arkansas",
+      "email": "chemistry@arkansasacademyofscience.org"
+    },
+    {
+      "section": "Computer Science, Engineering & Mathematics",
+      "name": "Dr. Section Chair Name",
+      "institution": "Southern Arkansas University",
+      "email": "cs-math@arkansasacademyofscience.org"
+    },
+    {
+      "section": "Physics & Astronomy",
+      "name": "Dr. Section Chair Name",
+      "institution": "University of Arkansas",
+      "email": "physics@arkansasacademyofscience.org"
+    }
+  ]
+}

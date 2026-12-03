@@ -1,16 +1,175 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import home from '../content/home.json';
+import meeting from '../content/upcoming-meeting.json';
+import site from '../content/site.json';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Home">
+  <!-- Action-Oriented Hero Section -->
+  <section class="relative overflow-hidden bg-slate-900 text-white">
+    <div class="absolute inset-0 bg-gradient-to-br from-[#9D2235]/90 via-slate-900 to-slate-950"></div>
+
+    <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <!-- Academy Mission Intro -->
+        <div class="lg:col-span-7">
+          <p class="inline-block rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-rose-100">
+            {home.heroBadge}
+          </p>
+          <h1 class="mt-4 font-serif text-3xl font-bold tracking-tight text-white sm:text-5xl">
+            {home.heroTitle}
+          </h1>
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
+            {home.heroSubtitle}
+          </p>
+        </div>
+
+        <!-- Upcoming Annual Meeting Spotlight Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border border-white/15 bg-white p-6 text-slate-900 shadow-xl sm:p-8">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#9D2235]">
+              Upcoming Conference
+            </span>
+            <h2 class="mt-1 font-serif text-2xl font-bold text-slate-900">
+              {meeting.edition}
+            </h2>
+
+            <dl class="mt-4 space-y-2 border-y border-slate-100 py-4 text-sm">
+              <div class="flex justify-between gap-4">
+                <dt class="font-medium text-slate-500">Host</dt>
+                <dd class="text-right font-semibold text-slate-900">{meeting.hostUniversity}</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="font-medium text-slate-500">Dates</dt>
+                <dd class="text-right font-semibold text-slate-900">{meeting.dates}</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="font-medium text-slate-500">Abstracts Due</dt>
+                <dd class="text-right font-semibold text-[#9D2235]">{meeting.abstractDeadline}</dd>
+              </div>
+            </dl>
+
+            <!-- Primary Conference Actions -->
+            <div class="mt-5 flex flex-col gap-2.5">
+              <a
+                href={meeting.registerUrl}
+                class="inline-flex w-full items-center justify-center rounded-lg bg-[#9D2235] px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#821B2B] transition-colors"
+              >
+                Register for Meeting
+              </a>
+              <div class="grid grid-cols-2 gap-2.5">
+                <a
+                  href={meeting.abstractUrl}
+                  class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors"
+                >
+                  Submit Abstract
+                </a>
+                <a
+                  href={meeting.scheduleUrl}
+                  class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors"
+                >
+                  Schedule
+                </a>
+              </div>
+            </div>
+
+            <a
+              href="/meetings"
+              class="mt-4 block text-center text-xs font-medium text-slate-500 hover:text-[#9D2235] transition-colors"
+            >
+              View full conference details &amp; past archive &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Metrics Strip -->
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-8 sm:px-6 md:grid-cols-4 lg:px-8">
+      {home.quickStats.map((stat) => (
+        <div class="text-center">
+          <div class="font-serif text-2xl font-bold text-[#9D2235] sm:text-3xl">{stat.value}</div>
+          <div class="mt-1 text-xs font-medium uppercase tracking-wide text-slate-600">{stat.label}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Journal Quick Link & Academy Overview -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <!-- Academy Overview -->
+      <div class="lg:col-span-7">
+        <h2 class="font-serif text-2xl font-bold text-slate-900 sm:text-3xl">
+          {home.overviewHeading}
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-slate-600">
+          {home.overviewBody}
+        </p>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-2">
+          <a
+            href="/membership"
+            class="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm hover:border-[#9D2235]/40 transition-colors"
+          >
+            <h3 class="font-serif text-lg font-bold text-slate-900 group-hover:text-[#9D2235]">
+              Membership &amp; Awards &rarr;
+            </h3>
+            <p class="mt-1.5 text-sm text-slate-600">
+              Join the Academy, renew annual dues, and explore student research awards.
+            </p>
+          </a>
+
+          <a
+            href="/about"
+            class="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm hover:border-[#9D2235]/40 transition-colors"
+          >
+            <h3 class="font-serif text-lg font-bold text-slate-900 group-hover:text-[#9D2235]">
+              Officers &amp; Governance &rarr;
+            </h3>
+            <p class="mt-1.5 text-sm text-slate-600">
+              Connect with our Executive Committee, Section Chairs, and review bylaws.
+            </p>
+          </a>
+        </div>
+      </div>
+
+      <!-- Journal (JAAS) Spotlight -->
+      <div class="lg:col-span-5">
+        <div class="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <div>
+            <span class="inline-block rounded bg-slate-100 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-slate-700">
+              Open-Access Publication
+            </span>
+            <h2 class="mt-3 font-serif text-2xl font-bold text-slate-900">
+              {home.journalHighlightTitle}
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              {home.journalHighlightText}
+            </p>
+          </div>
+
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col">
+            <a
+              href={site.scholarworksUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 transition-colors"
+            >
+              Browse Volumes on ScholarWorks &nearr;
+            </a>
+            <a
+              href="/journal"
+              class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors"
+            >
+              Author &amp; Submission Guidelines
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

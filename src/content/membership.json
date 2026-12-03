@@ -1,0 +1,60 @@
+{
+  "intro": "Your membership dues directly fund undergraduate and graduate student research awards, open-access publication of the Journal of the Arkansas Academy of Science, and our Annual Meeting.",
+  "tiers": [
+    {
+      "name": "Regular",
+      "price": "$30 / year",
+      "description": "Standard annual individual membership with voting rights and eligibility for JAAS publication.",
+      "featured": true,
+      "paymentUrl": "#payment-regular-placeholder"
+    },
+    {
+      "name": "Sustaining",
+      "price": "$35 / year",
+      "description": "Includes all Regular benefits plus additional support for student travel and presentation awards.",
+      "featured": false,
+      "paymentUrl": "#payment-sustaining-placeholder"
+    },
+    {
+      "name": "Sponsoring",
+      "price": "$45 / year",
+      "description": "Enhanced annual contribution supporting Academy outreach, workshops, and student initiatives.",
+      "featured": false,
+      "paymentUrl": "#payment-sponsoring-placeholder"
+    },
+    {
+      "name": "Life",
+      "price": "$500 one-time",
+      "description": "Permanent lifetime membership in the Arkansas Academy of Science with no annual renewal required.",
+      "featured": false,
+      "paymentUrl": "#payment-life-placeholder"
+    },
+    {
+      "name": "Institutional",
+      "price": "$100 / year",
+      "description": "Designed for universities, colleges, departments, and research organizations supporting Arkansas science.",
+      "featured": false,
+      "paymentUrl": "#payment-institutional-placeholder"
+    }
+  ],
+  "awards": [
+    {
+      "title": "Undergraduate & Graduate Presentation Awards",
+      "eligibility": "Undergraduate & Graduate Students",
+      "description": "Presented at the Annual Meeting for outstanding oral and poster presentations across biological, physical, mathematical, and environmental science sections.",
+      "deadline": "Evaluated during the Annual Meeting"
+    },
+    {
+      "title": "Student Research Grants",
+      "eligibility": "Student Members",
+      "description": "Competitive micro-grants to assist undergraduate and graduate students with laboratory supplies, fieldwork expenses, or data collection in Arkansas.",
+      "deadline": "February 15 annually"
+    },
+    {
+      "title": "Distinguished Service & Mentorship Award",
+      "eligibility": "Faculty & Senior Scientists",
+      "description": "Honors long-standing Academy members who have demonstrated exceptional leadership in scientific education, student mentorship, and service to the Academy.",
+      "deadline": "Nominations due March 1 annually"
+    }
+  ]
+}
