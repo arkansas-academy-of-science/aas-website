@@ -1,5 +1,5 @@
 {
-  "heroBadge": "Founded 1917 • Advancing Science in Arkansas",
+  "heroBadge": "Founded 1917 • Advancing Science in Arkansas State",
   "heroTitle": "Connecting Arkansas Scientists, Educators, and Students",
   "heroSubtitle": "The Arkansas Academy of Science fosters original scientific research, publishes peer-reviewed scholarship, and hosts the state's premier multidisciplinary annual conference.",
   "overviewHeading": "A Century of Scientific Discovery in Arkansas",
@@ -7,9 +7,21 @@
   "journalHighlightTitle": "Journal of the Arkansas Academy of Science (JAAS)",
   "journalHighlightText": "Peer-reviewed, open-access research articles and general notes covering all scientific disciplines relevant to Arkansas and the surrounding region, archived permanently on ScholarWorks.",
   "quickStats": [
-    { "value": "1917", "label": "Year Founded" },
-    { "value": "78+", "label": "Journal Volumes" },
-    { "value": "100%", "label": "Open Access" },
-    { "value": "20+", "label": "Partner Institutions" }
+    {
+      "value": "1917",
+      "label": "Year Founded"
+    },
+    {
+      "value": "78+",
+      "label": "Journal Volumes"
+    },
+    {
+      "value": "100%",
+      "label": "Open Access"
+    },
+    {
+      "value": "20+",
+      "label": "Partner Institutions"
+    }
   ]
 }
