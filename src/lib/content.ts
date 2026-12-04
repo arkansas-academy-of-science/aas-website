@@ -159,7 +159,9 @@ const journalSchema = z.object({
   overview: optional(z.string()),
   scholarworksUrl: link,
   editorName: optional(text),
-  editorEmail: optional(email),
+  editorTitle: optional(z.string()),
+  editorInstitution: optional(z.string()),
+  editorEmail: optional(emails),
   submissionGuidelines: optional(z.string()),
   featuredVolumes: z
     .array(z.object({ volume: text, year, url: link }))
@@ -239,7 +241,7 @@ const aboutSchema = z.object({
   bylawsSummary: optional(z.string()),
   bylawsPdf: optional(link),
   executiveCommittee: z.array(z.object({ role: text, ...person })),
-  sectionChairs: z.array(z.object({ section: text, ...person })),
+  sectionChairs: z.array(z.object({ section: text, ...person })).default([]),
 });
 
 // ---------------------------------------------------------------------------

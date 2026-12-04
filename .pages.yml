@@ -202,11 +202,19 @@ content:
         type: string
         required: true
       - name: editorName
-        label: Managing Editor
+        label: Editor Name
+        type: string
+      - name: editorTitle
+        label: Editor Title (e.g., "Editor-in-Chief & Managing Editor, JAAS")
+        type: string
+      - name: editorInstitution
+        label: Editor Institution
         type: string
       - name: editorEmail
-        label: Editorial Contact Email
+        label: Editorial Contact Email(s)
+        description: One address per entry. Add another entry for a second address.
         type: string
+        list: true
       - name: submissionGuidelines
         label: Submission Guidelines
         type: text

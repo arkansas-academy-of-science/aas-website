@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import { about } from '../lib/content';
 ---
 
-<Layout title="About & Officers" description="History of the Arkansas Academy of Science (founded 1917), bylaws, Executive Committee, and Section Chairs.">
+<Layout title="About & Officers" description="History of the Arkansas Academy of Science (founded 1917), bylaws, and Executive Committee.">
   <!-- Header -->
   <section class="border-b border-slate-200 bg-white">
     <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
@@ -70,44 +70,46 @@ import { about } from '../lib/content';
       </div>
     </div>
 
-    <!-- Section Chairs Table -->
-    <div class="mt-16">
-      <h2 class="font-serif text-2xl font-bold text-slate-900">Section Chairs</h2>
-      <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
-          <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-600">
-            <tr>
-              <th scope="col" class="px-6 py-3.5">Scientific Section</th>
-              <th scope="col" class="px-6 py-3.5">Chair</th>
-              <th scope="col" class="px-6 py-3.5">Institution</th>
-              <th scope="col" class="px-6 py-3.5">Contact</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100">
-            {about.sectionChairs.map((chair) => (
-              <tr class="hover:bg-slate-50/70">
-                <td class="px-6 py-4 font-semibold text-slate-900">{chair.section}</td>
-                <td class="px-6 py-4 text-slate-800">{chair.name}</td>
-                <td class="px-6 py-4 text-slate-600">{chair.institution}</td>
-                <td class="px-6 py-4">
-                  {chair.email ? (
-                    chair.email.map((address) => (
-                      <a
-                        href={`mailto:${address}`}
-                        class="block font-medium text-[#9D2235] hover:underline"
-                      >
-                        {address}
-                      </a>
-                    ))
-                  ) : (
-                    <span class="text-slate-400">&mdash;</span>
-                  )}
-                </td>
+    <!-- Section Chairs Table (hidden until at least one section is added in Pages CMS) -->
+    {about.sectionChairs.length > 0 && (
+      <div class="mt-16">
+        <h2 class="font-serif text-2xl font-bold text-slate-900">Section Chairs</h2>
+        <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+            <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-600">
+              <tr>
+                <th scope="col" class="px-6 py-3.5">Scientific Section</th>
+                <th scope="col" class="px-6 py-3.5">Chair</th>
+                <th scope="col" class="px-6 py-3.5">Institution</th>
+                <th scope="col" class="px-6 py-3.5">Contact</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              {about.sectionChairs.map((chair) => (
+                <tr class="hover:bg-slate-50/70">
+                  <td class="px-6 py-4 font-semibold text-slate-900">{chair.section}</td>
+                  <td class="px-6 py-4 text-slate-800">{chair.name}</td>
+                  <td class="px-6 py-4 text-slate-600">{chair.institution}</td>
+                  <td class="px-6 py-4">
+                    {chair.email ? (
+                      chair.email.map((address) => (
+                        <a
+                          href={`mailto:${address}`}
+                          class="block font-medium text-[#9D2235] hover:underline"
+                        >
+                          {address}
+                        </a>
+                      ))
+                    ) : (
+                      <span class="text-slate-400">&mdash;</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
-    </div>
+    )}
   </section>
 </Layout>

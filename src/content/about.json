@@ -68,38 +68,5 @@
       ]
     }
   ],
-  "sectionChairs": [
-    {
-      "section": "Biology & Environmental Science",
-      "name": "Dr. Section Chair Name",
-      "institution": "Arkansas State University",
-      "email": [
-        "biology@arkansasacademyofscience.org"
-      ]
-    },
-    {
-      "section": "Chemistry & Biochemistry",
-      "name": "Dr. Section Chair Name",
-      "institution": "University of Central Arkansas",
-      "email": [
-        "chemistry@arkansasacademyofscience.org"
-      ]
-    },
-    {
-      "section": "Computer Science, Engineering & Mathematics",
-      "name": "Dr. Section Chair Name",
-      "institution": "Southern Arkansas University",
-      "email": [
-        "cs-math@arkansasacademyofscience.org"
-      ]
-    },
-    {
-      "section": "Physics & Astronomy",
-      "name": "Dr. Section Chair Name",
-      "institution": "University of Arkansas",
-      "email": [
-        "physics@arkansasacademyofscience.org"
-      ]
-    }
-  ]
+  "sectionChairs": []
 }
