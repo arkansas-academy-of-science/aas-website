@@ -1,0 +1,42 @@
+/* Text styles for editor-written page content (Pages CMS rich-text). */
+.page-body {
+  color: #334155;
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+.page-body > :first-child { margin-top: 0; }
+.page-body h2 {
+  margin: 2rem 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+.page-body h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+.page-body h4 { margin: 1.25rem 0 0.5rem; font-weight: 600; color: #0f172a; }
+.page-body p,
+.page-body ul,
+.page-body ol,
+.page-body blockquote,
+.page-body table { margin: 0 0 1rem; }
+.page-body ul { list-style: disc; padding-left: 1.5rem; }
+.page-body ol { list-style: decimal; padding-left: 1.5rem; }
+.page-body li { margin: 0.25rem 0; }
+.page-body li > ul,
+.page-body li > ol { margin: 0.25rem 0 0; }
+.page-body a { color: #9d2235; font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+.page-body a:hover { color: #821b2b; }
+.page-body strong { font-weight: 600; color: #0f172a; }
+.page-body blockquote { border-left: 4px solid #9d2235; padding-left: 1rem; font-style: italic; color: #475569; }
+.page-body hr { margin: 2rem 0; border-color: #e2e8f0; }
+.page-body img { max-width: 100%; height: auto; border-radius: 0.75rem; margin: 1.5rem 0; }
+.page-body table { width: 100%; border-collapse: collapse; font-size: 0.875rem; display: block; overflow-x: auto; }
+.page-body th,
+.page-body td { border: 1px solid #e2e8f0; padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+.page-body th { background: #f8fafc; font-weight: 600; color: #0f172a; }

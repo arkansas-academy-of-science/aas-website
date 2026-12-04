@@ -474,3 +474,46 @@ content:
             description: One address per entry. Add another entry for a second address.
             type: string
             list: true
+
+  # 10. Extra Pages (new pages created by editors)
+  - name: pages
+    label: Extra Pages
+    type: collection
+    path: src/content/pages
+    format: yaml-frontmatter
+    filename:
+      template: '{primary}.md'
+      field: create
+    view:
+      primary: title
+      fields: [title, menu, draft]
+    fields:
+      - name: title
+        label: Page Title
+        description: 'When you create a page, the file name becomes its web address (for example student-resources.md is /student-resources).'
+        type: string
+        required: true
+      - name: description
+        label: Short Summary
+        description: One or two sentences shown under the title and in search results.
+        type: text
+      - name: menu
+        label: Show a link to this page in
+        type: select
+        options:
+          values:
+            - { value: none, label: Not in a menu }
+            - { value: footer, label: Footer (Resources & Contact) }
+            - { value: header, label: Top menu (space is limited) }
+      - name: menuLabel
+        label: Menu Link Text (optional; defaults to the page title)
+        type: string
+      - name: menuOrder
+        label: Menu Position (lower numbers appear first)
+        type: number
+      - name: draft
+        label: Draft (hide this page from the site)
+        type: boolean
+      - name: body
+        label: Page Content
+        type: rich-text
