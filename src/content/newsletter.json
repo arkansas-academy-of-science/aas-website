@@ -2,9 +2,10 @@
   "title": "AAS Newsletter",
   "intro": "The AAS Newsletter is published annually in February to alert members about the upcoming annual meeting of the Academy in April, as well as to provide information relevant to Academy activities and interests.",
   "currentNewsletter": {
-    "year": 2025,
-    "label": "2025 Newsletter",
-    "publishedDate": "February 2025"
+    "year": 2026,
+    "label": "2026 Newsletter",
+    "publishedDate": "February 2026",
+    "pdfUrl": "/uploads/newsletter/AASnews2026.pdf"
   },
   "studentGrant": {
     "show": true,
@@ -19,6 +20,11 @@
     "applicationFormUrl": "/uploads/forms/URA_application 202X.docx"
   },
   "archiveEditions": [
+    {
+      "year": 2025,
+      "label": "2026 Newsletter",
+      "pdfUrl": "/uploads/newsletter/AASnews2025.pdf"
+    },
     {
       "year": 2024,
       "label": "2024 Newsletter",
