@@ -293,7 +293,56 @@ content:
             label: Newsletter PDF
             type: file
 
-  # 7. Membership & Awards
+  # 7. History & Governance
+  - name: history
+    label: History & Governance
+    type: file
+    path: src/content/history.json
+    fields:
+      - name: title
+        label: Page Title
+        type: string
+        required: true
+      - name: objectives
+        label: Academy Objectives Statement
+        type: text
+      - name: governanceDocuments
+        label: Governing Documents (Constitution, By-Laws, Appendices)
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Document Title
+            type: string
+            required: true
+          - name: description
+            label: Short Description
+            type: string
+          - name: fileUrl
+            label: Document PDF
+            type: file
+      - name: historyParagraphs
+        label: History Narrative Paragraphs
+        type: text
+        list: true
+      - name: pastPresidentsNote
+        label: Past Presidents Table Note
+        type: string
+      - name: pastPresidents
+        label: Past Presidents
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: President Name
+            type: string
+            required: true
+          - name: year
+            label: Year(s) Ending Tenure
+            type: string
+            required: true
+
+  # 8. Membership & Awards
   - name: membership
     label: Membership & Awards
     type: file
@@ -342,7 +391,7 @@ content:
             label: Nomination / Application Deadline
             type: string
 
-  # 8. About & Officers
+  # 9. About & Officers
   - name: about
     label: About & Officers
     type: file

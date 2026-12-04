@@ -1,0 +1,364 @@
+{
+  "title": "History & Governance",
+  "objectives": "The objectives of the Arkansas Academy of Science are the promotion and diffusion of knowledge in the fields of Science and the unification of these interests in the State of Arkansas.",
+  "governanceDocuments": [
+    {
+      "title": "Constitution",
+      "description": "Foundational governing document of the Arkansas Academy of Science.",
+      "fileUrl": ""
+    },
+    {
+      "title": "By-Laws",
+      "description": "Operational rules, membership guidelines, and meeting procedures.",
+      "fileUrl": ""
+    },
+    {
+      "title": "Appendix A \u2013 AAS Constitutional Committees",
+      "description": "Standing committees and their constitutional mandates.",
+      "fileUrl": ""
+    },
+    {
+      "title": "Appendix B \u2013 Duties of Elected Officers",
+      "description": "Roles and responsibilities of Academy officers.",
+      "fileUrl": ""
+    }
+  ],
+  "historyParagraphs": [
+    "The Arkansas Academy of Science began meeting in 1917 as a group of scientists wishing to establish regular avenues of communication with one another and promote science and the dissemination of scientific information in the state. Over the years since, the Academy has been led by scientists of notable accomplishment, such as Dwight Moore, Ruth Armstrong, C. E. Hoffman, Jewel Moore, Joe Nix, and Ed Dale, to name a few. The Academy is a non-partisan, non-political, professional organization consisting of scientists who pay dues to join with other scientists to promote science in the state and region. The specific areas of science included (but not limited to) are Biomedical, Botany, Plant Science, Chemistry, Physics, Astronomy, Engineering, Geology, Environmental Science, Ecology, Invertebrate Zoology, and Vertebrate Zoology.",
+    "An Executive Committee, consisting of a President, Past-President, President-Elect, Vice President, Secretary, Treasurer, Journal Editors, and Newsletter Editor convenes twice annually to discuss issues and determine policy and procedures for maintaining and operating the Academy. The chairpersons of standing committees and the President of the Arkansas Science Teachers Association are invited to meet with the Executive Committee.",
+    "The Academy holds an annual meeting in April during which business is transacted and reports/papers on research and teaching methods are given. The meeting provides many opportunities for colleagues to visit and share information about their respective work. Undergraduate and graduate students also participate and present their work at the Annual Meeting, and the Academy recognizes superior achievement by students with an active awards program.",
+    "The major publication of the Academy is the Journal of the Arkansas Academy of Science. The Journal for the previous year is released at the Annual Meeting. Through an exchange program, abstracting services, and special subscriptions, the Journal is distributed to approximately 30 of our 50 states and 25 foreign countries.",
+    "The Academy also publishes an annual Newsletter, which contains general information about Executive Committee deliberations, the dates of the next annual meeting, programs, and research activities."
+  ],
+  "pastPresidentsNote": "Year indicates the annual meeting date ending their tenure.",
+  "pastPresidents": [
+    {
+      "name": "Charles Brookover",
+      "year": "1917"
+    },
+    {
+      "name": "Dwight M. Moore",
+      "year": "1932\u201333, 1964"
+    },
+    {
+      "name": "Flora Haas",
+      "year": "1934"
+    },
+    {
+      "name": "H. H. Hyman",
+      "year": "1935"
+    },
+    {
+      "name": "L. B. Ham",
+      "year": "1936"
+    },
+    {
+      "name": "W. C. Munn",
+      "year": "1937"
+    },
+    {
+      "name": "M. J. McHenry",
+      "year": "1938"
+    },
+    {
+      "name": "T. L. Smith",
+      "year": "1939"
+    },
+    {
+      "name": "P. G. Horton",
+      "year": "1940"
+    },
+    {
+      "name": "L. A. Willis",
+      "year": "1941\u201342"
+    },
+    {
+      "name": "L. B. Roberts",
+      "year": "1943\u201344"
+    },
+    {
+      "name": "Jeff Banks",
+      "year": "1945"
+    },
+    {
+      "name": "H. L. Winburn",
+      "year": "1946\u201347"
+    },
+    {
+      "name": "E. A. Provine",
+      "year": "1948"
+    },
+    {
+      "name": "G. V. Robinette",
+      "year": "1949"
+    },
+    {
+      "name": "John R. Totter",
+      "year": "1950"
+    },
+    {
+      "name": "R. H. Austin",
+      "year": "1951"
+    },
+    {
+      "name": "E. A. Spessard",
+      "year": "1952"
+    },
+    {
+      "name": "Delbert Swartz",
+      "year": "1953"
+    },
+    {
+      "name": "Z. V. Harvalik",
+      "year": "1954"
+    },
+    {
+      "name": "M. Ruth Armstrong",
+      "year": "1955"
+    },
+    {
+      "name": "W. W. Nedrow",
+      "year": "1956"
+    },
+    {
+      "name": "Jack W. Sears",
+      "year": "1957"
+    },
+    {
+      "name": "J. R. Mundie",
+      "year": "1958"
+    },
+    {
+      "name": "C. E. Hoffman",
+      "year": "1959"
+    },
+    {
+      "name": "N. D. Buffaloe",
+      "year": "1960"
+    },
+    {
+      "name": "H. L. Bogan",
+      "year": "1961"
+    },
+    {
+      "name": "Truman McEver",
+      "year": "1962"
+    },
+    {
+      "name": "Robert Shideler",
+      "year": "1963"
+    },
+    {
+      "name": "L. F. Bailey",
+      "year": "1965"
+    },
+    {
+      "name": "James H. Fribourgh",
+      "year": "1966"
+    },
+    {
+      "name": "Howard Moore",
+      "year": "1967"
+    },
+    {
+      "name": "John J. Chapman",
+      "year": "1968"
+    },
+    {
+      "name": "Arthur Fry",
+      "year": "1969"
+    },
+    {
+      "name": "M. L. Lawson",
+      "year": "1970"
+    },
+    {
+      "name": "R. T. Kirkwood",
+      "year": "1971"
+    },
+    {
+      "name": "George E. Templeton",
+      "year": "1972"
+    },
+    {
+      "name": "E. B. Whittlake",
+      "year": "1973"
+    },
+    {
+      "name": "Clark McCarty",
+      "year": "1974"
+    },
+    {
+      "name": "Edward Dale",
+      "year": "1975"
+    },
+    {
+      "name": "Joe Guenter",
+      "year": "1976"
+    },
+    {
+      "name": "Jewel Moore",
+      "year": "1977"
+    },
+    {
+      "name": "Joe Nix",
+      "year": "1978"
+    },
+    {
+      "name": "P. Max Johnson",
+      "year": "1979"
+    },
+    {
+      "name": "E. Leon Richards",
+      "year": "1980"
+    },
+    {
+      "name": "Henry W. Robison",
+      "year": "1981"
+    },
+    {
+      "name": "John K. Beadles",
+      "year": "1982"
+    },
+    {
+      "name": "Robbin C. Anderson",
+      "year": "1983"
+    },
+    {
+      "name": "Paul Sharrah",
+      "year": "1984"
+    },
+    {
+      "name": "William L. Evans",
+      "year": "1985"
+    },
+    {
+      "name": "Gary Heidt",
+      "year": "1986"
+    },
+    {
+      "name": "Edmond Bacon",
+      "year": "1987"
+    },
+    {
+      "name": "Gary Tucker",
+      "year": "1988"
+    },
+    {
+      "name": "David Chittenden",
+      "year": "1989"
+    },
+    {
+      "name": "Richard K. Speairs, Jr.",
+      "year": "1990"
+    },
+    {
+      "name": "Robert Watson",
+      "year": "1991"
+    },
+    {
+      "name": "Michael W. Rapp",
+      "year": "1992"
+    },
+    {
+      "name": "Arthur A. Johnson",
+      "year": "1993"
+    },
+    {
+      "name": "George Harp",
+      "year": "1994"
+    },
+    {
+      "name": "James Peck",
+      "year": "1995"
+    },
+    {
+      "name": "Peggy R. Dorris",
+      "year": "1996"
+    },
+    {
+      "name": "Richard Kluender",
+      "year": "1997"
+    },
+    {
+      "name": "James Daly",
+      "year": "1998"
+    },
+    {
+      "name": "Rose McConnell",
+      "year": "1999"
+    },
+    {
+      "name": "Mostafa Hemmati",
+      "year": "2000"
+    },
+    {
+      "name": "Mark Draganjac",
+      "year": "2001"
+    },
+    {
+      "name": "John Rickett",
+      "year": "2002"
+    },
+    {
+      "name": "Walter E. Godwin",
+      "year": "2003"
+    },
+    {
+      "name": "Wayne L. Gray",
+      "year": "2004"
+    },
+    {
+      "name": "Betty Crump",
+      "year": "2005"
+    },
+    {
+      "name": "Stanley Trauth",
+      "year": "2006"
+    },
+    {
+      "name": "David Saugey",
+      "year": "2007"
+    },
+    {
+      "name": "Collis Geren",
+      "year": "2008"
+    },
+    {
+      "name": "Joyce Hardin",
+      "year": "2009"
+    },
+    {
+      "name": "Scott Kirkconnell",
+      "year": "2010"
+    },
+    {
+      "name": "Jeff Robertson",
+      "year": "2011"
+    },
+    {
+      "name": "Marc Seigar",
+      "year": "2012"
+    },
+    {
+      "name": "Jeff Robertson",
+      "year": "2013"
+    },
+    {
+      "name": "Abdel Bachri",
+      "year": "2014"
+    },
+    {
+      "name": "Ann Willyard",
+      "year": "2015"
+    },
+    {
+      "name": "Ed Wilson",
+      "year": "2016"
+    },
+    {
+      "name": "Panneer Selvam",
+      "year": "2017"
+    }
+  ]
+}

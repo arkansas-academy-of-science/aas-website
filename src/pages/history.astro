@@ -1,0 +1,119 @@
+---
+import Layout from '../layouts/Layout.astro';
+import data from '../content/history.json';
+
+interface GovernanceDoc {
+  title: string;
+  description?: string;
+  fileUrl?: string;
+}
+
+interface PastPresident {
+  name: string;
+  year: string;
+}
+
+const docs = data.governanceDocuments as GovernanceDoc[];
+const presidents = data.pastPresidents as PastPresident[];
+---
+
+<Layout
+  title="History & Governance"
+  description="History of the Arkansas Academy of Science since 1917, Constitution and By-Laws, and roster of Past Presidents."
+>
+  <!-- Page Header -->
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+      <p class="text-xs font-bold uppercase tracking-wider text-[#9D2235]">Founded 1917</p>
+      <h1 class="mt-2 font-serif text-3xl font-bold text-slate-900 sm:text-4xl">
+        {data.title}
+      </h1>
+      <blockquote class="mt-5 max-w-3xl border-l-4 border-[#9D2235] pl-4 font-serif text-lg italic leading-relaxed text-slate-700">
+        &ldquo;{data.objectives}&rdquo;
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Main Content: History Narrative & Governance Documents -->
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <!-- Left: History Narrative -->
+      <div class="lg:col-span-8">
+        <div class="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-8">
+          <h2 class="font-serif text-2xl font-bold text-slate-900">Our History</h2>
+          <div class="mt-5 space-y-4 text-base leading-relaxed text-slate-700">
+            {data.historyParagraphs.map((paragraph: string) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Governance Documents -->
+      <div class="lg:col-span-4">
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
+          <h2 class="font-serif text-xl font-bold text-slate-900">Governing Documents</h2>
+          <p class="mt-1 text-xs text-slate-600">
+            Official constitutional documents and officer guidelines.
+          </p>
+
+          <div class="mt-5 space-y-3">
+            {docs.map((doc) =>
+              doc.fileUrl ? (
+                <a
+                  href={doc.fileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group block rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all hover:border-[#9D2235]/40 hover:shadow-md"
+                >
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="font-semibold text-slate-900 group-hover:text-[#9D2235] transition-colors">
+                      {doc.title}
+                    </h3>
+                    <span class="text-sm font-semibold text-[#9D2235]" aria-hidden="true">&nearr;</span>
+                  </div>
+                  {doc.description && (
+                    <p class="mt-1 text-xs text-slate-500">{doc.description}</p>
+                  )}
+                </a>
+              ) : (
+                <div class="rounded-xl border border-slate-200 bg-white/70 p-4">
+                  <h3 class="font-semibold text-slate-700">{doc.title}</h3>
+                  {doc.description && (
+                    <p class="mt-1 text-xs text-slate-500">{doc.description}</p>
+                  )}
+                  <p class="mt-2 text-xs font-medium text-slate-400">PDF pending upload in CMS</p>
+                </div>
+              )
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Past Presidents Roster -->
+    <div class="mt-16">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-slate-900">
+            Past Presidents of the Academy
+          </h2>
+          <p class="mt-1 text-sm text-slate-600">
+            {data.pastPresidentsNote} ({presidents.length} recorded terms)
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6 grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        {presidents.map((president) => (
+          <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+            <span class="font-medium text-slate-900 text-sm">{president.name}</span>
+            <span class="shrink-0 rounded-md bg-slate-100 px-2 py-0.5 font-serif text-xs font-bold text-[#9D2235]">
+              {president.year}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
