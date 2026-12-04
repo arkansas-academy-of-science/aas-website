@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import meeting from '../content/upcoming-meeting.json';
-import archiveData from '../content/meetings-archive.json';
+import { upcomingMeeting as meeting, meetingsArchive as archiveData } from '../lib/content';
 
 interface ArchiveMeeting {
   year: number;

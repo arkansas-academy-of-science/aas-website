@@ -17,3 +17,14 @@ Modern static site built with **Astro** and **Tailwind CSS**, managed visually w
    npm run dev
    ```
 4. Push to GitHub/GitLab, deploy on Cloudflare Pages (`npm run build` -> `dist`), and connect the repository at [pagescms.org](https://pagescms.org).
+
+## Automatic checks
+
+Every change, including edits saved in Pages CMS, is checked in two places:
+
+- **Cloudflare build.** `src/lib/content.ts` validates every file in `src/content/`. A missing required field, a malformed email or link, or a link to an uploaded file that doesn't exist stops the build. Cloudflare then keeps the previous version of the site online. Placeholder text (for example "Dr. Section Chair Name") prints a warning but doesn't block publishing.
+- **GitHub Actions** (`.github/workflows/check-site.yml`). Runs `astro check`, the build, and a link check on every push. Every Monday it also checks links to outside sites (ScholarWorks and others). A red ✗ next to a commit means something failed. Open the run to see which file and field.
+
+To run the same checks locally: `npm run check:all`.
+
+When you add or rename a field in `.pages.yml`, make the same change in `src/lib/content.ts`.

@@ -1,3 +1,10 @@
+# Pages CMS configuration (https://pagescms.org)
+#
+# Every field here has a matching rule in src/lib/content.ts. If a saved edit
+# breaks a rule (empty required field, bad email or link, missing uploaded file),
+# the site is not republished and the GitHub "Check site" run shows what to fix.
+# When you add or rename a field here, update src/lib/content.ts the same way.
+
 media:
   input: public/uploads
   output: /uploads
@@ -16,12 +23,15 @@ content:
       - name: foundedYear
         label: Founded Year
         type: number
+        required: true
       - name: contactEmail
         label: Contact Email
         type: string
+        required: true
       - name: scholarworksUrl
         label: JAAS ScholarWorks URL
         type: string
+        required: true
       - name: footerNote
         label: Footer Tagline / Mission Note
         type: text
@@ -62,9 +72,11 @@ content:
           - name: value
             label: Value
             type: string
+            required: true
           - name: label
             label: Label
             type: string
+            required: true
 
   # 3. Upcoming Annual Meeting
   - name: upcoming-meeting
@@ -181,12 +193,14 @@ content:
       - name: title
         label: Page Title
         type: string
+        required: true
       - name: overview
         label: Journal Overview
         type: text
       - name: scholarworksUrl
         label: ScholarWorks Archive URL
         type: string
+        required: true
       - name: editorName
         label: Managing Editor
         type: string
@@ -195,7 +209,7 @@ content:
         type: string
       - name: submissionGuidelines
         label: Submission Guidelines
-        type: rich-text
+        type: text
       - name: featuredVolumes
         label: Recent / Featured Volumes
         type: object
@@ -204,12 +218,15 @@ content:
           - name: volume
             label: Volume Number
             type: string
+            required: true
           - name: year
             label: Publication Year
             type: number
+            required: true
           - name: url
             label: Direct ScholarWorks URL
             type: string
+            required: true
 
   # 6. Newsletter
   - name: newsletter
@@ -381,6 +398,7 @@ content:
           - name: title
             label: Award Name
             type: string
+            required: true
           - name: eligibility
             label: Eligibility
             type: string
@@ -399,7 +417,7 @@ content:
     fields:
       - name: history
         label: Academy History (Founded 1917)
-        type: rich-text
+        type: text
       - name: bylawsSummary
         label: Bylaws Summary
         type: text
@@ -423,8 +441,10 @@ content:
             label: Institution
             type: string
           - name: email
-            label: Email
+            label: Email address(es)
+            description: One address per entry. Add another entry for a second address.
             type: string
+            list: true
       - name: sectionChairs
         label: Section Chairs
         type: object
@@ -442,5 +462,7 @@ content:
             label: Institution
             type: string
           - name: email
-            label: Email
+            label: Email address(es)
+            description: One address per entry. Add another entry for a second address.
             type: string
+            list: true

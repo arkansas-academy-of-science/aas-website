@@ -1,0 +1,51 @@
+# Checks every change to the site, including edits saved from Pages CMS.
+#
+# On every push and pull request:
+#   1. astro check  – catches code/type errors in the pages
+#   2. build        – also validates all content files (see src/lib/content.ts)
+#   3. link check   – every page link and uploaded file must exist
+#
+# Every Monday (and on demand from the Actions tab) it also checks links to
+# outside sites such as ScholarWorks, which can break without anyone editing.
+#
+# A red ✗ next to a commit on GitHub means one of these failed; open it to see
+# which file and field to fix. GitHub emails the person who made the commit.
+
+name: Check site
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 14 * * 1' # Mondays, ~8–9 am Arkansas time
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check code
+        run: npx astro check
+
+      - name: Build and validate content
+        run: npm run build
+
+      - name: Check links on this site
+        run: node scripts/check-links.mjs
+
+      - name: Check links to outside sites
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: node scripts/check-links.mjs --external

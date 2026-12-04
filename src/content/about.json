@@ -6,49 +6,66 @@
       "role": "President",
       "name": "Dr. Vinay Raj",
       "institution": "University of Arkansas Pine Bluff ",
-      "email": "rajv@uapb.edu"
+      "email": [
+        "rajv@uapb.edu"
+      ]
     },
     {
       "role": "Vice President",
       "name": "Dr. James Hyde",
       "institution": "Southern Arkansas University ",
-      "email": "JRHyde@saumag.edu"
+      "email": [
+        "JRHyde@saumag.edu"
+      ]
     },
     {
       "role": "President-Elect",
       "name": "Dr. Jason Ortega",
       "institution": "University of Arkansas - Fort Smith ",
-      "email": "Jason.Ortega@uafs.edu"
+      "email": [
+        "Jason.Ortega@uafs.edu"
+      ]
     },
     {
       "role": "Secretary",
       "name": "Dr. Stephen Addison",
       "institution": "University of Central Arkansas",
-      "email": "saddison@uca.edu"
+      "email": [
+        "saddison@uca.edu"
+      ]
     },
     {
       "role": "Treasurer",
       "name": "Dr. Robert \"Drew\" Fleming, Ph.D.",
       "institution": "Arkansas State University ",
-      "email": "rofleming@AState.edu"
+      "email": [
+        "rofleming@AState.edu"
+      ]
     },
     {
       "role": "Webmaster",
       "name": "Dr. Rami Alroobi",
       "institution": "Southern Arkansas University",
-      "email": "rmalroobi@saumag.edu"
+      "email": [
+        "rmalroobi@saumag.edu"
+      ]
     },
     {
       "role": "Journal Editor-in-Chief and Managing Editor",
       "name": "Dr. David A McClellan",
       "institution": "University of Arkansas - Fort Smith ",
-      "email": "David.McClellan@uafs.edu , jarksci@gmail.com"
+      "email": [
+        "David.McClellan@uafs.edu",
+        "jarksci@gmail.com"
+      ]
     },
     {
       "role": "Newsletter Editor",
       "name": "Dr. R. Panneer Selvam ",
       "institution": "University of Arkansas Fayetteville",
-      "email": "rps@uark.edu"
+      "email": [
+        "rps@uark.edu"
+      ]
     }
   ],
   "sectionChairs": [
@@ -56,25 +73,33 @@
       "section": "Biology & Environmental Science",
       "name": "Dr. Section Chair Name",
       "institution": "Arkansas State University",
-      "email": "biology@arkansasacademyofscience.org"
+      "email": [
+        "biology@arkansasacademyofscience.org"
+      ]
     },
     {
       "section": "Chemistry & Biochemistry",
       "name": "Dr. Section Chair Name",
       "institution": "University of Central Arkansas",
-      "email": "chemistry@arkansasacademyofscience.org"
+      "email": [
+        "chemistry@arkansasacademyofscience.org"
+      ]
     },
     {
       "section": "Computer Science, Engineering & Mathematics",
       "name": "Dr. Section Chair Name",
       "institution": "Southern Arkansas University",
-      "email": "cs-math@arkansasacademyofscience.org"
+      "email": [
+        "cs-math@arkansasacademyofscience.org"
+      ]
     },
     {
       "section": "Physics & Astronomy",
       "name": "Dr. Section Chair Name",
       "institution": "University of Arkansas",
-      "email": "physics@arkansasacademyofscience.org"
+      "email": [
+        "physics@arkansasacademyofscience.org"
+      ]
     }
   ]
 }
