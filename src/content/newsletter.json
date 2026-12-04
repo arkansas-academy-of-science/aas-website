@@ -1,0 +1,104 @@
+{
+  "title": "AAS Newsletter",
+  "intro": "The AAS Newsletter is published annually in February to alert members about the upcoming annual meeting of the Academy in April, as well as to provide information relevant to Academy activities and interests.",
+  "currentNewsletter": {
+    "year": 2025,
+    "label": "2025 Newsletter",
+    "publishedDate": "February 2025",
+    "pdfUrl": ""
+  },
+  "studentGrant": {
+    "show": true,
+    "badge": "Student Grant Competition",
+    "title": "Undergraduate Research Awards Competition",
+    "description": "The Arkansas Academy of Science Undergraduate Research Awards competition is accepting applications. Funding up to $1,500 is available. All applications received by March 15th will be reviewed. Additional information is provided on the application form. All applications should be submitted electronically to Dr. Stephen Addison.",
+    "fundingAmount": "Up to $1,500",
+    "receiptDeadline": "March 15, 2025",
+    "contactName": "Dr. Stephen Addison",
+    "contactEmail": "saddison@uca.edu",
+    "contactPhone": "501-450-5083",
+    "applicationFormUrl": ""
+  },
+  "archiveEditions": [
+    {
+      "year": 2024,
+      "label": "2024 Newsletter",
+      "pdfUrl": ""
+    },
+    {
+      "year": 2023,
+      "label": "2023 Newsletter",
+      "pdfUrl": ""
+    },
+    {
+      "year": 2022,
+      "label": "2022 Newsletter",
+      "pdfUrl": ""
+    },
+    {
+      "year": 2021,
+      "label": "2021 Newsletter",
+      "pdfUrl": ""
+    },
+    {
+      "year": 2020,
+      "label": "2020 Newsletter",
+      "pdfUrl": ""
+    },
+    {
+      "year": 2019,
+      "label": "2019 Newsletter",
+      "pdfUrl": ""
+    },
+    {
+      "year": 2018,
+      "label": "2018 Newsletter",
+      "pdfUrl": ""
+    },
+    {
+      "year": 2017,
+      "label": "2017 Newsletter",
+      "pdfUrl": ""
+    },
+    {
+      "year": 2016,
+      "label": "2016 Newsletter",
+      "pdfUrl": ""
+    },
+    {
+      "year": 2015,
+      "label": "2015 Newsletter",
+      "pdfUrl": ""
+    },
+    {
+      "year": 2013,
+      "label": "2013 Newsletter",
+      "pdfUrl": ""
+    },
+    {
+      "year": 2012,
+      "label": "2012 Newsletter",
+      "pdfUrl": ""
+    },
+    {
+      "year": 2011,
+      "label": "2011 Newsletter",
+      "pdfUrl": ""
+    },
+    {
+      "year": 2010,
+      "label": "2010 Newsletter",
+      "pdfUrl": ""
+    },
+    {
+      "year": 2009,
+      "label": "2009 Newsletter",
+      "pdfUrl": ""
+    },
+    {
+      "year": 2008,
+      "label": "2008 Newsletter",
+      "pdfUrl": ""
+    }
+  ]
+}

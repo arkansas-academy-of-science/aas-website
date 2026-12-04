@@ -1,0 +1,196 @@
+---
+import Layout from '../layouts/Layout.astro';
+import data from '../content/newsletter.json';
+
+interface ArchiveEdition {
+  year: number;
+  label: string;
+  pdfUrl?: string;
+}
+
+const sortedArchive = [...(data.archiveEditions as ArchiveEdition[])].sort(
+  (a, b) => b.year - a.year
+);
+---
+
+<Layout
+  title="Newsletter"
+  description="Annual Arkansas Academy of Science newsletters (2008–present) and Undergraduate Research Awards grant competition details."
+>
+  <!-- Page Header -->
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+      <p class="text-xs font-bold uppercase tracking-wider text-[#9D2235]">Publications</p>
+      <h1 class="mt-2 font-serif text-3xl font-bold text-slate-900 sm:text-4xl">
+        {data.title}
+      </h1>
+      <p class="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">
+        {data.intro}
+      </p>
+    </div>
+  </section>
+
+  <!-- Current Newsletter & Student Grant Competition -->
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-12">
+      <!-- Current Newsletter Card -->
+      <div class="lg:col-span-5">
+        <div class="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-slate-900 p-7 text-white shadow-sm">
+          <div>
+            <span class="inline-block rounded bg-[#9D2235] px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-white">
+              Current Edition
+            </span>
+            <h2 class="mt-4 font-serif text-2xl font-bold text-white">
+              {data.currentNewsletter.label}
+            </h2>
+            {data.currentNewsletter.publishedDate && (
+              <p class="mt-1 text-sm text-slate-300">
+                Published {data.currentNewsletter.publishedDate}
+              </p>
+            )}
+            <p class="mt-4 text-sm leading-relaxed text-slate-300">
+              Read the latest Academy announcements, annual meeting updates, officer reports, and member news.
+            </p>
+          </div>
+
+          <div class="mt-6">
+            {data.currentNewsletter.pdfUrl ? (
+              <a
+                href={data.currentNewsletter.pdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-full items-center justify-center rounded-lg bg-[#9D2235] px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#821B2B] transition-colors"
+              >
+                Download {data.currentNewsletter.label} (PDF) &nearr;
+              </a>
+            ) : (
+              <span class="inline-flex w-full items-center justify-center rounded-lg border border-white/20 bg-white/5 px-5 py-3 text-sm font-medium text-slate-300">
+                PDF Pending Upload in CMS
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <!-- Student Grant Competition Callout -->
+      {data.studentGrant?.show && (
+        <div class="lg:col-span-7">
+          <div class="flex h-full flex-col justify-between rounded-2xl border border-[#9D2235]/20 bg-[#9D2235]/5 p-7 shadow-sm">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-block rounded bg-[#9D2235] px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-white">
+                  {data.studentGrant.badge}
+                </span>
+                {data.studentGrant.fundingAmount && (
+                  <span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-[#9D2235] ring-1 ring-[#9D2235]/20">
+                    Funding: {data.studentGrant.fundingAmount}
+                  </span>
+                )}
+              </div>
+
+              <h2 class="mt-4 font-serif text-2xl font-bold text-slate-900">
+                {data.studentGrant.title}
+              </h2>
+              <p class="mt-3 text-sm leading-relaxed text-slate-700">
+                {data.studentGrant.description}
+              </p>
+
+              <dl class="mt-5 grid gap-4 rounded-xl border border-slate-200/80 bg-white p-4 text-sm sm:grid-cols-2">
+                <div>
+                  <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    Receipt Deadline
+                  </dt>
+                  <dd class="mt-1 font-bold text-[#9D2235]">
+                    {data.studentGrant.receiptDeadline}
+                  </dd>
+                </div>
+                <div>
+                  <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    Submit Applications &amp; Questions
+                  </dt>
+                  <dd class="mt-1 font-semibold text-slate-900">
+                    {data.studentGrant.contactName}
+                    <div class="mt-0.5 text-xs font-normal text-slate-600">
+                      {data.studentGrant.contactEmail && (
+                        <a
+                          href={`mailto:${data.studentGrant.contactEmail}`}
+                          class="text-[#9D2235] hover:underline"
+                        >
+                          {data.studentGrant.contactEmail}
+                        </a>
+                      )}
+                      {data.studentGrant.contactPhone && (
+                        <span> &bull; {data.studentGrant.contactPhone}</span>
+                      )}
+                    </div>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="mt-6">
+              {data.studentGrant.applicationFormUrl ? (
+                <a
+                  href={data.studentGrant.applicationFormUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center rounded-lg bg-[#9D2235] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#821B2B] transition-colors"
+                >
+                  Download Undergraduate Research Application &amp; Details &nearr;
+                </a>
+              ) : (
+                <span class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-500">
+                  Application Form Pending Upload in CMS
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+
+    <!-- Archive Editions Grid -->
+    <div class="mt-16">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-slate-900">Recent Archive Editions</h2>
+          <p class="mt-1 text-sm text-slate-600">
+            Browse {sortedArchive.length} archived issues of the Arkansas Academy of Science Newsletter.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6 grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        {sortedArchive.map((edition) =>
+          edition.pdfUrl ? (
+            <a
+              href={edition.pdfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-sm transition-all hover:border-[#9D2235]/40 hover:shadow-md"
+            >
+              <div>
+                <div class="font-serif text-lg font-bold text-slate-900 group-hover:text-[#9D2235] transition-colors">
+                  {edition.label}
+                </div>
+                <div class="text-xs text-slate-500">PDF Download</div>
+              </div>
+              <span class="text-sm font-semibold text-[#9D2235]" aria-hidden="true">
+                &nearr;
+              </span>
+            </a>
+          ) : (
+            <div class="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50/80 px-5 py-4">
+              <div>
+                <div class="font-serif text-lg font-bold text-slate-700">
+                  {edition.label}
+                </div>
+                <div class="text-xs text-slate-400">PDF pending upload</div>
+              </div>
+            </div>
+          )
+        )}
+      </div>
+    </div>
+  </section>
+</Layout>

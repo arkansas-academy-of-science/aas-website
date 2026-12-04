@@ -211,7 +211,89 @@ content:
             label: Direct ScholarWorks URL
             type: string
 
-  # 6. Membership & Awards
+  # 6. Newsletter
+  - name: newsletter
+    label: Newsletter
+    type: file
+    path: src/content/newsletter.json
+    fields:
+      - name: title
+        label: Page Title
+        type: string
+        required: true
+      - name: intro
+        label: Publication Overview
+        type: text
+      - name: currentNewsletter
+        label: Current Newsletter
+        type: object
+        fields:
+          - name: year
+            label: Year
+            type: number
+            required: true
+          - name: label
+            label: Edition Label (e.g., "2025 Newsletter")
+            type: string
+            required: true
+          - name: publishedDate
+            label: Published Date (e.g., "February 2025")
+            type: string
+          - name: pdfUrl
+            label: Newsletter PDF
+            type: file
+      - name: studentGrant
+        label: Student Grant Competition Callout
+        type: object
+        fields:
+          - name: show
+            label: Show Grant Announcement
+            type: boolean
+          - name: badge
+            label: Badge Label
+            type: string
+          - name: title
+            label: Competition Title
+            type: string
+          - name: description
+            label: Description
+            type: text
+          - name: fundingAmount
+            label: Funding Amount (e.g., "Up to $1,500")
+            type: string
+          - name: receiptDeadline
+            label: Receipt Deadline
+            type: string
+          - name: contactName
+            label: Contact Name
+            type: string
+          - name: contactEmail
+            label: Contact Email
+            type: string
+          - name: contactPhone
+            label: Contact Phone
+            type: string
+          - name: applicationFormUrl
+            label: Application Form (PDF / DOCX)
+            type: file
+      - name: archiveEditions
+        label: Archive Editions
+        type: object
+        list: true
+        fields:
+          - name: year
+            label: Year
+            type: number
+            required: true
+          - name: label
+            label: Edition Label (e.g., "2024 Newsletter")
+            type: string
+            required: true
+          - name: pdfUrl
+            label: Newsletter PDF
+            type: file
+
+  # 7. Membership & Awards
   - name: membership
     label: Membership & Awards
     type: file
@@ -260,7 +342,7 @@ content:
             label: Nomination / Application Deadline
             type: string
 
-  # 7. About & Officers
+  # 8. About & Officers
   - name: about
     label: About & Officers
     type: file
