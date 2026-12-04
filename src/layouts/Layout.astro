@@ -36,7 +36,8 @@ const isActive = (href: string) => {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+	<link rel="icon" type="image/jpeg" href="/aas-logo.jpg" />
     <title>{title} | {site.organizationName}</title>
   </head>
   <body class="flex min-h-screen flex-col bg-slate-50 text-slate-900 antialiased">
@@ -52,20 +53,25 @@ const isActive = (href: string) => {
     <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         <!-- Brand -->
-        <a href="/" class="flex items-center gap-3 group">
-          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#9D2235] font-serif text-lg font-bold text-white shadow-sm">
-            AAS
-          </div>
-          <div>
-            <span class="block font-serif text-base font-bold leading-tight text-slate-900 group-hover:text-[#9D2235] transition-colors sm:text-lg">
-              {site.organizationName}
-            </span>
-            <span class="block text-xs font-medium tracking-wide text-slate-500 uppercase">
-              Est. {site.foundedYear}
-            </span>
-          </div>
-        </a>
-
+        
+		<a href="/" class="flex items-center gap-3">
+		  <img
+		    src="/aas-logo.jpg"
+		    alt="Arkansas Academy of Science Logo"
+		    class="h-12 w-auto object-contain"
+		  />
+		  <div class="leading-tight">
+		    <span class="block font-serif text-lg font-bold text-slate-900">
+		      Arkansas Academy of Science
+		    </span>
+		    <span class="block text-xs font-medium text-slate-500">
+		      Founded 1917
+		    </span>
+		  </div>
+		</a>
+		
+		
+		
         <!-- Desktop Navigation -->
         <nav aria-label="Main navigation" class="hidden md:flex md:items-center md:gap-1">
           {navLinks.map((link) => (
