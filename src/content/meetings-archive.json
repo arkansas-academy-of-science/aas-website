@@ -1,0 +1,841 @@
+{
+  "meetings": [
+    {
+      "year": 2025,
+      "edition": "108th Annual Meeting",
+      "dates": "April 4\u20135, 2025",
+      "hostUniversity": "Lyon College",
+      "location": "Batesville, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 2024,
+      "edition": "107th Annual Meeting",
+      "dates": "April 5\u20136, 2024",
+      "hostUniversity": "University of Arkansas \u2013 Fort Smith (UAFS)",
+      "location": "Fort Smith, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 2023,
+      "edition": "106th Annual Meeting",
+      "dates": "March 31 \u2013 April 1, 2023",
+      "hostUniversity": "University of Arkansas at Pine Bluff (UAPB)",
+      "location": "Pine Bluff, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 2022,
+      "edition": "105th Annual Meeting",
+      "dates": "April 1\u20132, 2022",
+      "hostUniversity": "Ouachita Baptist University (OBU)",
+      "location": "Arkadelphia, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 2021,
+      "edition": "104th Annual Meeting (Virtual)",
+      "dates": "April 9\u201310, 2021",
+      "hostUniversity": "University of Arkansas \u2013 Fort Smith (UAFS)",
+      "location": "Fort Smith, AR",
+      "notes": "Held virtually",
+      "reportUrl": ""
+    },
+    {
+      "year": 2019,
+      "edition": "103rd Annual Meeting",
+      "dates": "March 29\u201330, 2019",
+      "hostUniversity": "Hendrix College",
+      "location": "Conway, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 2018,
+      "edition": "102nd Annual Meeting",
+      "dates": "April 6\u20137, 2018",
+      "hostUniversity": "Arkansas State University",
+      "location": "Jonesboro, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 2017,
+      "edition": "101st Annual Meeting",
+      "dates": "April 7\u20138, 2017",
+      "hostUniversity": "University of Central Arkansas",
+      "location": "Conway, AR",
+      "notes": "Historian report by Dr. Collis Geren",
+      "reportUrl": ""
+    },
+    {
+      "year": 2016,
+      "edition": "100th Annual Meeting",
+      "dates": "April 1\u20132, 2016",
+      "hostUniversity": "University of Arkansas",
+      "location": "Fayetteville, AR",
+      "notes": "Historian report by Dr. Collis Geren",
+      "reportUrl": ""
+    },
+    {
+      "year": 2015,
+      "edition": "99th Annual Meeting",
+      "dates": "April 10\u201311, 2015",
+      "hostUniversity": "Henderson State University",
+      "location": "Arkadelphia, AR",
+      "notes": "Joint meeting with AURC",
+      "reportUrl": ""
+    },
+    {
+      "year": 2014,
+      "edition": "98th Annual Meeting",
+      "dates": "April 4\u20135, 2014",
+      "hostUniversity": "Harding University",
+      "location": "Searcy, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 2013,
+      "edition": "97th Annual Meeting",
+      "dates": "April 5\u20136, 2013",
+      "hostUniversity": "Clarion Hotel",
+      "location": "Little Rock, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 2012,
+      "edition": "96th Annual Meeting",
+      "dates": "April 13\u201314, 2012",
+      "hostUniversity": "Southern Arkansas University",
+      "location": "Magnolia, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 2011,
+      "edition": "95th Annual Meeting",
+      "dates": "April 8\u20139, 2011",
+      "hostUniversity": "University of Arkansas at Monticello",
+      "location": "Monticello, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 2010,
+      "edition": "94th Annual Meeting",
+      "dates": "April 9\u201310, 2010",
+      "hostUniversity": "University of Arkansas at Little Rock",
+      "location": "Little Rock, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 2009,
+      "edition": "93rd Annual Meeting",
+      "dates": "April 3\u20134, 2009",
+      "hostUniversity": "University of the Ozarks",
+      "location": "Clarksville, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 2008,
+      "edition": "92nd Annual Meeting",
+      "dates": "April 11\u201312, 2008",
+      "hostUniversity": "Henderson State University",
+      "location": "Arkadelphia, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 2007,
+      "edition": "91st Annual Meeting",
+      "dates": "April 13\u201314, 2007",
+      "hostUniversity": "Arkansas Tech University",
+      "location": "Russellville, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 2006,
+      "edition": "90th Annual Meeting",
+      "dates": "April 7\u20138, 2006",
+      "hostUniversity": "Lyon College",
+      "location": "Batesville, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 2005,
+      "edition": "89th Annual Meeting",
+      "dates": "April 8\u20139, 2005",
+      "hostUniversity": "Hendrix College",
+      "location": "Conway, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 2004,
+      "edition": "88th Annual Meeting",
+      "dates": "April 2\u20133, 2004",
+      "hostUniversity": "Arkansas State University",
+      "location": "Jonesboro, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 2003,
+      "edition": "87th Annual Meeting",
+      "dates": "April 4\u20135, 2003",
+      "hostUniversity": "University of Arkansas",
+      "location": "Fayetteville, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 2002,
+      "edition": "86th Annual Meeting",
+      "dates": "April 5\u20136, 2002",
+      "hostUniversity": "University of Arkansas at Little Rock",
+      "location": "Little Rock, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 2001,
+      "edition": "85th Annual Meeting",
+      "dates": "April 13\u201314, 2001",
+      "hostUniversity": "University of Central Arkansas",
+      "location": "Conway, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 2000,
+      "edition": "84th Annual Meeting",
+      "dates": "April 7\u20138, 2000",
+      "hostUniversity": "Arkansas School for Mathematics and Sciences",
+      "location": "Hot Springs, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1999,
+      "edition": "83rd Annual Meeting",
+      "dates": "April 2\u20133, 1999",
+      "hostUniversity": "Arkansas Tech University",
+      "location": "Russellville, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1998,
+      "edition": "82nd Annual Meeting",
+      "dates": "April 3\u20134, 1998",
+      "hostUniversity": "University of Arkansas for Medical Sciences",
+      "location": "Little Rock, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1997,
+      "edition": "81st Annual Meeting",
+      "dates": "April 4\u20135, 1997",
+      "hostUniversity": "University of Arkansas at Monticello",
+      "location": "Monticello, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1996,
+      "edition": "80th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Westark College",
+      "location": "Fort Smith, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1995,
+      "edition": "79th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Arkansas at Pine Bluff",
+      "location": "Pine Bluff, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1994,
+      "edition": "78th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Arkansas State University",
+      "location": "Jonesboro, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1993,
+      "edition": "77th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Henderson State University",
+      "location": "Arkadelphia, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1992,
+      "edition": "76th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Central Arkansas",
+      "location": "Conway, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1991,
+      "edition": "75th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Arkansas",
+      "location": "Fayetteville, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1990,
+      "edition": "74th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Arkansas State University",
+      "location": "Jonesboro, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1989,
+      "edition": "73rd Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Arkansas for Medical Sciences",
+      "location": "Little Rock, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1988,
+      "edition": "72nd Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Arkansas Tech University",
+      "location": "Russellville, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1987,
+      "edition": "71st Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Arkansas at Little Rock",
+      "location": "North Little Rock, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1986,
+      "edition": "70th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Ouachita Baptist University",
+      "location": "Arkadelphia, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1985,
+      "edition": "69th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Arkansas at Monticello",
+      "location": "Monticello, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1984,
+      "edition": "68th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Arkansas",
+      "location": "Fayetteville, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1983,
+      "edition": "67th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Central Arkansas",
+      "location": "Conway, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1982,
+      "edition": "66th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Henderson State University",
+      "location": "Arkadelphia, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1981,
+      "edition": "65th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Arkansas at Little Rock",
+      "location": "Little Rock, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1980,
+      "edition": "64th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Arkansas State University",
+      "location": "Jonesboro, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1979,
+      "edition": "63rd Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Hendrix College",
+      "location": "Conway, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1978,
+      "edition": "62nd Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Arkansas",
+      "location": "Fayetteville, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1977,
+      "edition": "61st Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Arkansas Tech University",
+      "location": "Russellville, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1976,
+      "edition": "60th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Arkansas at Little Rock",
+      "location": "Little Rock, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1975,
+      "edition": "59th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Southern State College",
+      "location": "Magnolia, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1974,
+      "edition": "58th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "State College of Arkansas",
+      "location": "Conway, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1973,
+      "edition": "57th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Arkansas State University",
+      "location": "Jonesboro, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1972,
+      "edition": "56th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Arkansas",
+      "location": "Fayetteville, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1971,
+      "edition": "55th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Harding College",
+      "location": "Searcy, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1970,
+      "edition": "54th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Arkansas Polytechnic College",
+      "location": "Russellville, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1969,
+      "edition": "53rd Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Arkansas",
+      "location": "Fayetteville, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1968,
+      "edition": "52nd Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Ouachita Baptist College \u2013 Henderson State College",
+      "location": "Arkadelphia, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1967,
+      "edition": "51st Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Arkansas State University",
+      "location": "Jonesboro, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1966,
+      "edition": "50th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Little Rock University",
+      "location": "Little Rock, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1965,
+      "edition": "49th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Arkansas",
+      "location": "Fayetteville, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1964,
+      "edition": "48th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Arkansas State Teachers College",
+      "location": "Conway, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1963,
+      "edition": "47th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Hendrix College",
+      "location": "Conway, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1962,
+      "edition": "46th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Harding College",
+      "location": "Searcy, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1961,
+      "edition": "45th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Arkansas",
+      "location": "Fayetteville, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1960,
+      "edition": "44th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Arkansas Polytechnic College",
+      "location": "Russellville, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1959,
+      "edition": "43rd Annual Meeting",
+      "dates": "",
+      "hostUniversity": "John Brown University",
+      "location": "Siloam Springs, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1958,
+      "edition": "42nd Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Arkansas Medical Center",
+      "location": "Little Rock, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1957,
+      "edition": "41st Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Location not available",
+      "location": "",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1956,
+      "edition": "40th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Ouachita Baptist College",
+      "location": "Arkadelphia, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1955,
+      "edition": "39th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Harding College",
+      "location": "Searcy, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1954,
+      "edition": "38th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Arkansas",
+      "location": "Fayetteville, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1953,
+      "edition": "37th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "College of the Ozarks",
+      "location": "Clarksville, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1952,
+      "edition": "36th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Arkansas State College",
+      "location": "Jonesboro, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1951,
+      "edition": "35th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Arkansas",
+      "location": "Fayetteville, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1950,
+      "edition": "34th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Petit Jean State Park",
+      "location": "Petit Jean Mtn., AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1949,
+      "edition": "33rd Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Arkansas School of Medicine",
+      "location": "Little Rock, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1948,
+      "edition": "32nd Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Arkansas",
+      "location": "Fayetteville, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1947,
+      "edition": "31st Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Arkansas School of Medicine",
+      "location": "Little Rock, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1946,
+      "edition": "30th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Little Rock Junior College",
+      "location": "Little Rock, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1945,
+      "edition": "29th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Arkansas School of Medicine",
+      "location": "Little Rock, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1944,
+      "edition": "28th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Arkansas School of Medicine",
+      "location": "Little Rock, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1943,
+      "edition": "27th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Arkansas School of Medicine",
+      "location": "Little Rock, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1942,
+      "edition": "26th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Arkansas A & M College",
+      "location": "Monticello, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1941,
+      "edition": "25th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Henderson State Teachers College",
+      "location": "Arkadelphia, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1940,
+      "edition": "24th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Arkansas",
+      "location": "Fayetteville, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1939,
+      "edition": "23rd Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Hendrix College",
+      "location": "Conway, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1938,
+      "edition": "22nd Annual Meeting",
+      "dates": "",
+      "hostUniversity": "College of the Ozarks",
+      "location": "Clarksville, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1937,
+      "edition": "21st Annual Meeting",
+      "dates": "",
+      "hostUniversity": "University of Arkansas",
+      "location": "Fayetteville, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1936,
+      "edition": "20th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Arkansas A & M College",
+      "location": "Monticello, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1935,
+      "edition": "19th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Henderson State Teachers College",
+      "location": "Arkadelphia, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1934,
+      "edition": "18th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Arkansas State Teachers College",
+      "location": "Conway, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1933,
+      "edition": "17th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Hotel Lafayette",
+      "location": "Little Rock, AR",
+      "notes": "",
+      "reportUrl": ""
+    },
+    {
+      "year": 1932,
+      "edition": "16th Annual Meeting",
+      "dates": "",
+      "hostUniversity": "Reorganization Meeting",
+      "location": "Little Rock, AR",
+      "notes": "Academy reorganization meeting",
+      "reportUrl": ""
+    }
+  ]
+}

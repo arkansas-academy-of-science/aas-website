@@ -35,7 +35,6 @@ content:
       - name: heroBadge
         label: Hero Eyebrow Text
         type: string
-        description: Short label above the main headline (e.g., "Founded 1917 • Advancing Science in Arkansas")
       - name: heroTitle
         label: Hero Headline
         type: string
@@ -61,10 +60,10 @@ content:
         list: true
         fields:
           - name: value
-            label: Value (e.g., "1917", "78+")
+            label: Value
             type: string
           - name: label
-            label: Label (e.g., "Year Founded", "Published Volumes")
+            label: Label
             type: string
 
   # 3. Upcoming Annual Meeting
@@ -76,7 +75,6 @@ content:
       - name: edition
         label: Meeting Edition
         type: string
-        description: e.g., "110th Annual Meeting"
         required: true
       - name: year
         label: Year
@@ -92,15 +90,17 @@ content:
       - name: dates
         label: Conference Dates
         type: string
-        description: e.g., "April 10–11, 2026"
+      - name: scheduleNote
+        label: General Timing Note
+        type: string
       - name: abstractDeadline
-        label: Abstract Submission Deadline
+        label: Abstract / Receipt Deadline
         type: string
       - name: registrationDeadline
         label: Early Registration Deadline
         type: string
       - name: registerUrl
-        label: Registration Link (URL)
+        label: Registration / Info Link (URL)
         type: string
       - name: abstractUrl
         label: Abstract Submission Link (URL)
@@ -108,6 +108,21 @@ content:
       - name: scheduleUrl
         label: Schedule / Program Link (URL or uploaded PDF)
         type: string
+      - name: contactName
+        label: Meeting Contact Name
+        type: string
+      - name: contactEmail
+        label: Meeting Contact Email
+        type: string
+      - name: undergradResearchDeadline
+        label: Undergraduate Research Application Deadline
+        type: string
+      - name: undergradResearchFormUrl
+        label: Undergraduate Research Form (PDF or URL)
+        type: file
+      - name: hostGuidelinesUrl
+        label: Annual Meeting Host Guidelines (PDF or URL)
+        type: file
       - name: keynoteSpeaker
         label: Keynote Speaker Name & Affiliation
         type: string
@@ -118,46 +133,44 @@ content:
         label: Meeting Overview
         type: text
       - name: studentAwards
-        label: Student Presentation Awards Info
+        label: Student Presentation Awards Description
         type: text
 
-  # 4. Past Meetings Archive (One Markdown file per year)
-  - name: past-meetings
+  # 4. Past Meetings Archive (1932–Present)
+  - name: meetings-archive
     label: Past Meetings Archive
-    type: collection
-    path: src/content/past-meetings
-    filename: "{fields.year}.md"
-    view:
-      fields: [year, hostUniversity, location]
-      primary: year
-      sort: [year]
-      default:
-        sort: year
-        order: desc
+    type: file
+    path: src/content/meetings-archive.json
     fields:
-      - name: year
-        label: Year
-        type: number
-        required: true
-      - name: edition
-        label: Edition (e.g., "109th Annual Meeting")
-        type: string
-      - name: hostUniversity
-        label: Host University
-        type: string
-        required: true
-      - name: location
-        label: Location
-        type: string
-      - name: dates
-        label: Dates
-        type: string
-      - name: programPdf
-        label: Archived Program PDF
-        type: file
-      - name: body
-        label: Meeting Highlights & Notes
-        type: rich-text
+      - name: meetings
+        label: Historical Meetings List
+        type: object
+        list: true
+        fields:
+          - name: year
+            label: Year
+            type: number
+            required: true
+          - name: edition
+            label: Edition (e.g., "108th Annual Meeting")
+            type: string
+            required: true
+          - name: dates
+            label: Dates
+            type: string
+          - name: hostUniversity
+            label: Host University
+            type: string
+            required: true
+          - name: location
+            label: Location
+            type: string
+          - name: notes
+            label: Notes (e.g., "Joint with AURC", "Virtual")
+            type: string
+          - name: reportUrl
+            label: Historian Report / Program PDF
+            type: file
 
   # 5. Journal (JAAS)
   - name: journal
@@ -189,7 +202,7 @@ content:
         list: true
         fields:
           - name: volume
-            label: Volume Number (e.g., "Volume 79")
+            label: Volume Number
             type: string
           - name: year
             label: Publication Year
@@ -217,7 +230,7 @@ content:
             type: string
             required: true
           - name: price
-            label: Price (e.g., "$30 / year")
+            label: Price
             type: string
             required: true
           - name: description
@@ -238,7 +251,7 @@ content:
             label: Award Name
             type: string
           - name: eligibility
-            label: Eligibility (e.g., "Undergraduate & Graduate Students")
+            label: Eligibility
             type: string
           - name: description
             label: Award Details

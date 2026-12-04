@@ -1,30 +1,39 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import meeting from '../content/upcoming-meeting.json';
+import archiveData from '../content/meetings-archive.json';
 
-interface PastMeetingModule {
-  frontmatter: {
-    year: number;
-    edition?: string;
-    hostUniversity: string;
-    location?: string;
-    dates?: string;
-    programPdf?: string;
-  };
-  Content: any;
+interface ArchiveMeeting {
+  year: number;
+  edition: string;
+  dates?: string;
+  hostUniversity: string;
+  location?: string;
+  notes?: string;
+  reportUrl?: string;
 }
 
-const pastMeetingModules = import.meta.glob<PastMeetingModule>(
-  '../content/past-meetings/*.md',
-  { eager: true }
+const sortedArchive = [...(archiveData.meetings as ArchiveMeeting[])].sort(
+  (a, b) => b.year - a.year
 );
 
-const pastMeetings = Object.values(pastMeetingModules).sort(
-  (a, b) => (b.frontmatter.year ?? 0) - (a.frontmatter.year ?? 0)
-);
+// Group historical meetings by decade (e.g., "2020s", "2010s", ..., "1930s")
+const decadesMap = new Map<string, ArchiveMeeting[]>();
+for (const item of sortedArchive) {
+  const decadeStart = Math.floor(item.year / 10) * 10;
+  const label = `${decadeStart}s`;
+  if (!decadesMap.has(label)) {
+    decadesMap.set(label, []);
+  }
+  decadesMap.get(label)!.push(item);
+}
+const decades = Array.from(decadesMap.entries());
 ---
 
-<Layout title="Annual Meeting" description={`Details, deadlines, and archive for the ${meeting.edition} of the Arkansas Academy of Science.`}>
+<Layout
+  title="Annual Meeting"
+  description={`Details, deadlines, student awards, and historical archive (1932–present) for the ${meeting.edition} of the Arkansas Academy of Science.`}
+>
   <!-- Page Header -->
   <section class="border-b border-slate-200 bg-white">
     <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
@@ -35,6 +44,11 @@ const pastMeetings = Object.values(pastMeetingModules).sort(
       <p class="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">
         {meeting.overview}
       </p>
+      {meeting.scheduleNote && (
+        <p class="mt-2 text-sm text-slate-500 italic">
+          {meeting.scheduleNote}
+        </p>
+      )}
 
       <!-- Action Buttons -->
       <div class="mt-6 flex flex-wrap gap-3">
@@ -43,7 +57,7 @@ const pastMeetings = Object.values(pastMeetingModules).sort(
           href={meeting.registerUrl}
           class="inline-flex items-center justify-center rounded-lg bg-[#9D2235] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#821B2B] transition-colors"
         >
-          Register Now
+          Register / Meeting Info
         </a>
         <a
           id="abstracts"
@@ -66,7 +80,7 @@ const pastMeetings = Object.values(pastMeetingModules).sort(
   <!-- Conference Details Grid -->
   <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
     <div class="grid gap-8 lg:grid-cols-12">
-      <!-- Key Logistics & Deadlines -->
+      <!-- Left Column: Logistics, Awards, Host Guidelines -->
       <div class="space-y-6 lg:col-span-7">
         <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 class="font-serif text-xl font-bold text-slate-900">Logistics &amp; Key Dates</h2>
@@ -84,90 +98,184 @@ const pastMeetings = Object.values(pastMeetingModules).sort(
               <dd class="font-semibold text-slate-900">{meeting.dates}</dd>
             </div>
             <div class="flex flex-col justify-between gap-1 py-3 sm:flex-row">
-              <dt class="font-medium text-slate-500">Abstract Submission Deadline</dt>
+              <dt class="font-medium text-slate-500">Abstract / Receipt Deadline</dt>
               <dd class="font-semibold text-[#9D2235]">{meeting.abstractDeadline}</dd>
             </div>
-            <div class="flex flex-col justify-between gap-1 py-3 sm:flex-row">
-              <dt class="font-medium text-slate-500">Early Registration Deadline</dt>
-              <dd class="font-semibold text-slate-900">{meeting.registrationDeadline}</dd>
-            </div>
+            {meeting.contactName && (
+              <div class="flex flex-col justify-between gap-1 py-3 sm:flex-row">
+                <dt class="font-medium text-slate-500">Meeting Contact</dt>
+                <dd class="font-semibold text-slate-900">
+                  {meeting.contactEmail ? (
+                    <a href={`mailto:${meeting.contactEmail}`} class="text-[#9D2235] hover:underline">
+                      {meeting.contactName}
+                    </a>
+                  ) : (
+                    meeting.contactName
+                  )}
+                </dd>
+              </div>
+            )}
           </dl>
         </div>
 
-        <!-- Student Presentation Awards -->
+        <!-- Student Presentation Awards Competition -->
         <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 class="font-serif text-xl font-bold text-slate-900">Student Presentation Awards</h2>
+          <h2 class="font-serif text-xl font-bold text-slate-900">
+            Student Presentation Awards Competition
+          </h2>
           <p class="mt-3 text-sm leading-relaxed text-slate-600">
             {meeting.studentAwards}
           </p>
-          <a
-            href="/membership#awards"
-            class="mt-4 inline-block text-sm font-semibold text-[#9D2235] hover:underline"
-          >
-            Explore all Academy awards &rarr;
-          </a>
+          <div class="mt-4 grid gap-3 sm:grid-cols-3">
+            <div class="rounded-lg bg-slate-50 p-3 text-center border border-slate-100">
+              <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">1st Place</div>
+              <div class="mt-1 font-serif text-xl font-bold text-[#9D2235]">$100</div>
+            </div>
+            <div class="rounded-lg bg-slate-50 p-3 text-center border border-slate-100">
+              <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">2nd Place</div>
+              <div class="mt-1 font-serif text-xl font-bold text-slate-900">$50</div>
+            </div>
+            <div class="rounded-lg bg-slate-50 p-3 text-center border border-slate-100">
+              <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">3rd Place</div>
+              <div class="mt-1 font-serif text-xl font-bold text-slate-900">$50</div>
+            </div>
+          </div>
+          <p class="mt-3 text-xs text-slate-500">
+            Oral presentation categories: Life Sciences &amp; Physical Sciences (Undergraduate and Graduate). Best Poster awards are also presented for Undergraduate and Graduate entries in both divisions.
+          </p>
         </div>
       </div>
 
-      <!-- Keynote Spotlight -->
-      <div class="lg:col-span-5">
-        <div class="rounded-2xl border border-slate-200 bg-slate-900 p-6 text-white shadow-sm sm:p-8">
+      <!-- Right Column: Undergraduate Research, Keynote & Hosting -->
+      <div class="space-y-6 lg:col-span-5">
+        <!-- Undergraduate Research Application -->
+        <div class="rounded-2xl border border-[#9D2235]/20 bg-[#9D2235]/5 p-6 shadow-sm">
+          <span class="inline-block rounded bg-[#9D2235] px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-white">
+            Student Opportunity
+          </span>
+          <h2 class="mt-3 font-serif text-xl font-bold text-slate-900">
+            Undergraduate Research Application
+          </h2>
+          <p class="mt-2 text-sm text-slate-700">
+            Receipt Deadline: <strong class="text-[#9D2235]">{meeting.undergradResearchDeadline}</strong>
+          </p>
+          {meeting.undergradResearchFormUrl && (
+            <a
+              href={meeting.undergradResearchFormUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-4 inline-flex items-center justify-center rounded-lg bg-[#9D2235] px-4 py-2 text-sm font-semibold text-white hover:bg-[#821B2B] transition-colors"
+            >
+              Download Application &amp; Details &nearr;
+            </a>
+          )}
+        </div>
+
+        <!-- Keynote Spotlight -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-900 p-6 text-white shadow-sm">
           <span class="inline-block rounded bg-white/10 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-rose-200">
             Keynote Address
           </span>
-          <h2 class="mt-4 font-serif text-2xl font-bold text-white">
+          <h2 class="mt-3 font-serif text-xl font-bold text-white">
             {meeting.keynoteSpeaker}
           </h2>
-          <p class="mt-3 text-base italic text-slate-300">
+          <p class="mt-2 text-sm italic text-slate-300">
             &ldquo;{meeting.keynoteTitle}&rdquo;
           </p>
+        </div>
+
+        <!-- Interested in Hosting? -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 class="font-serif text-lg font-bold text-slate-900">Interested in Hosting a Future Meeting?</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            If your college or university is interested in hosting an upcoming Arkansas Academy of Science Annual Meeting, review our planning guide.
+          </p>
+          {meeting.hostGuidelinesUrl && (
+            <a
+              href={meeting.hostGuidelinesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-4 inline-flex items-center rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors"
+            >
+              AAS Annual Meeting Host Guidelines &nearr;
+            </a>
+          )}
         </div>
       </div>
     </div>
 
-    <!-- Collapsible Past Meetings Archive -->
+    <!-- Complete Historical Archive (1932–Present), Grouped by Decade -->
     <div class="mt-16">
-      <h2 class="font-serif text-2xl font-bold text-slate-900">Past Meetings Archive</h2>
-      <p class="mt-1 text-sm text-slate-600">
-        Select any year below to view host details, notes, and archived conference programs.
-      </p>
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-slate-900">Past Meetings Archive (1932–2025)</h2>
+          <p class="mt-1 text-sm text-slate-600">
+            Browse {sortedArchive.length} recorded annual meetings grouped by decade.
+          </p>
+        </div>
+      </div>
 
       <div class="mt-6 space-y-3">
-        {pastMeetings.map(({ frontmatter, Content }) => (
-          <details class="group rounded-xl border border-slate-200 bg-white shadow-sm">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-medium text-slate-900 hover:bg-slate-50 rounded-xl">
-              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span class="font-serif text-lg font-bold text-[#9D2235]">{frontmatter.year}</span>
-                <span class="font-semibold text-slate-900">{frontmatter.hostUniversity}</span>
-                {frontmatter.edition && (
-                  <span class="text-xs text-slate-500">&bull; {frontmatter.edition}</span>
-                )}
+        {decades.map(([decadeLabel, items], idx) => (
+          <details
+            open={idx === 0}
+            class="group rounded-xl border border-slate-200 bg-white shadow-sm"
+          >
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-4 font-medium text-slate-900 hover:bg-slate-50">
+              <div class="flex items-center gap-3">
+                <span class="font-serif text-lg font-bold text-[#9D2235]">{decadeLabel}</span>
+                <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
+                  {items.length} meetings
+                </span>
               </div>
               <span class="text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">
                 &#9662;
               </span>
             </summary>
 
-            <div class="border-t border-slate-100 px-5 py-4 text-sm text-slate-600">
-              <div class="mb-3 flex flex-wrap gap-x-6 gap-y-1 text-xs font-medium text-slate-500">
-                {frontmatter.location && <span>Location: {frontmatter.location}</span>}
-                {frontmatter.dates && <span>Dates: {frontmatter.dates}</span>}
-              </div>
-
-              <div class="space-y-2 leading-relaxed">
-                <Content />
-              </div>
-
-              {frontmatter.programPdf && (
-                <a
-                  href={frontmatter.programPdf}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="mt-4 inline-flex items-center rounded-md border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-                >
-                  Download Archived Program (PDF) &nearr;
-                </a>
-              )}
+            <div class="border-t border-slate-100 overflow-x-auto">
+              <table class="min-w-full divide-y divide-slate-100 text-left text-sm">
+                <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <tr>
+                    <th scope="col" class="px-5 py-3">Year</th>
+                    <th scope="col" class="px-5 py-3">Meeting</th>
+                    <th scope="col" class="px-5 py-3">Host &amp; Location</th>
+                    <th scope="col" class="px-5 py-3">Dates / Notes</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  {items.map((item) => (
+                    <tr class="hover:bg-slate-50/70">
+                      <td class="whitespace-nowrap px-5 py-3 font-serif font-bold text-[#9D2235]">
+                        {item.year}
+                      </td>
+                      <td class="whitespace-nowrap px-5 py-3 font-medium text-slate-800">
+                        {item.edition}
+                      </td>
+                      <td class="px-5 py-3 text-slate-700">
+                        <span class="font-semibold text-slate-900">{item.hostUniversity}</span>
+                        {item.location && <span class="text-slate-500"> &bull; {item.location}</span>}
+                      </td>
+                      <td class="px-5 py-3 text-slate-600">
+                        <div>{item.dates || '—'}</div>
+                        {item.notes && (
+                          <div class="text-xs text-slate-500">{item.notes}</div>
+                        )}
+                        {item.reportUrl && (
+                          <a
+                            href={item.reportUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="mt-1 inline-block text-xs font-semibold text-[#9D2235] hover:underline"
+                          >
+                            View Report / Program &nearr;
+                          </a>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </details>
         ))}
