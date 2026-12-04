@@ -4,8 +4,7 @@
   "currentNewsletter": {
     "year": 2025,
     "label": "2025 Newsletter",
-    "publishedDate": "February 2025",
-    "pdfUrl": ""
+    "publishedDate": "February 2025"
   },
   "studentGrant": {
     "show": true,
@@ -17,88 +16,78 @@
     "contactName": "Dr. Stephen Addison",
     "contactEmail": "saddison@uca.edu",
     "contactPhone": "501-450-5083",
-    "applicationFormUrl": ""
+    "applicationFormUrl": "/uploads/forms/URA_application 202X.docx"
   },
   "archiveEditions": [
     {
       "year": 2024,
       "label": "2024 Newsletter",
-      "pdfUrl": ""
+      "pdfUrl": "/uploads/newsletter/AASnews2024.pdf"
     },
     {
       "year": 2023,
       "label": "2023 Newsletter",
-      "pdfUrl": ""
+      "pdfUrl": "/uploads/newsletter/AASnews2023.pdf"
     },
     {
       "year": 2022,
       "label": "2022 Newsletter",
-      "pdfUrl": ""
+      "pdfUrl": "/uploads/newsletter/AASnews2022.pdf"
     },
     {
       "year": 2021,
       "label": "2021 Newsletter",
-      "pdfUrl": ""
+      "pdfUrl": "/uploads/newsletter/AASnews2021.pdf"
     },
     {
       "year": 2020,
       "label": "2020 Newsletter",
-      "pdfUrl": ""
+      "pdfUrl": "/uploads/newsletter/AASnews2020.pdf"
     },
     {
       "year": 2019,
       "label": "2019 Newsletter",
-      "pdfUrl": ""
+      "pdfUrl": "/uploads/newsletter/AASnews2019.pdf"
     },
     {
       "year": 2018,
-      "label": "2018 Newsletter",
-      "pdfUrl": ""
+      "label": "2018 Newsletter"
     },
     {
       "year": 2017,
-      "label": "2017 Newsletter",
-      "pdfUrl": ""
+      "label": "2017 Newsletter"
     },
     {
       "year": 2016,
-      "label": "2016 Newsletter",
-      "pdfUrl": ""
+      "label": "2016 Newsletter"
     },
     {
       "year": 2015,
-      "label": "2015 Newsletter",
-      "pdfUrl": ""
+      "label": "2015 Newsletter"
     },
     {
       "year": 2013,
-      "label": "2013 Newsletter",
-      "pdfUrl": ""
+      "label": "2013 Newsletter"
     },
     {
       "year": 2012,
-      "label": "2012 Newsletter",
-      "pdfUrl": ""
+      "label": "2012 Newsletter"
     },
     {
       "year": 2011,
-      "label": "2011 Newsletter",
-      "pdfUrl": ""
+      "label": "2011 Newsletter"
     },
     {
       "year": 2010,
-      "label": "2010 Newsletter",
-      "pdfUrl": ""
+      "label": "2010 Newsletter"
     },
     {
       "year": 2009,
-      "label": "2009 Newsletter",
-      "pdfUrl": ""
+      "label": "2009 Newsletter"
     },
     {
       "year": 2008,
-      "label": "2008 Newsletter",
-      "pdfUrl": ""
+      "label": "2008 Newsletter"
     }
   ]
 }
