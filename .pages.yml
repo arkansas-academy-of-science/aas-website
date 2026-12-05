@@ -481,16 +481,14 @@ content:
     type: collection
     path: src/content/pages
     format: yaml-frontmatter
-    filename:
-      template: '{primary}.md'
-      field: create
+    filename: '{primary}.md'
     view:
       primary: title
       fields: [title, menu, draft]
     fields:
       - name: title
         label: Page Title
-        description: 'When you create a page, the file name becomes its web address (for example student-resources.md is /student-resources).'
+        description: 'The web address is made from the title when the page is first saved (for example "Student Resources" becomes /student-resources). Changing the title later does not change the address.'
         type: string
         required: true
       - name: description
