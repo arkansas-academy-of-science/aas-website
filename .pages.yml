@@ -35,6 +35,18 @@ content:
       - name: footerNote
         label: Footer Tagline / Mission Note
         type: text
+      - name: theme
+        label: Colour Theme
+        description: Main colour for buttons, links and headings, plus a matching page background. Every option is checked for readability. The logo keeps its own colours.
+        type: select
+        options:
+          values:
+            - { value: academy-red, label: Academy red (original) }
+            - { value: navy, label: Navy blue }
+            - { value: forest-green, label: Forest green }
+            - { value: teal, label: Deep teal }
+            - { value: plum, label: Plum }
+            - { value: bronze, label: Bronze }
 
   # 2. Homepage Content
   - name: home

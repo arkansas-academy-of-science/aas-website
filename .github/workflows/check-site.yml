@@ -37,6 +37,9 @@ jobs:
 
       - run: npm ci
 
+      - name: Check colour themes are readable
+        run: node scripts/check-themes.mjs
+
       - name: Check code
         run: npx astro check
 

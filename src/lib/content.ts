@@ -16,6 +16,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'astro/zod';
+import { defaultTheme, themeNames } from './themes';
 
 import siteJson from '../content/site.json';
 import homeJson from '../content/home.json';
@@ -104,6 +105,10 @@ const siteSchema = z.object({
   contactEmail: email,
   scholarworksUrl: link,
   footerNote: optional(z.string()),
+  theme: z.preprocess(
+    blankToUndefined,
+    z.enum(themeNames, { error: 'Choose one of the colour themes listed in Pages CMS.' }).default(defaultTheme),
+  ),
 });
 
 const homeSchema = z.object({

@@ -20,7 +20,7 @@ const sortedArchive = [...(data.archiveEditions as ArchiveEdition[])].sort(
   <!-- Page Header -->
   <section class="border-b border-slate-200 bg-white">
     <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-      <p class="text-xs font-bold uppercase tracking-wider text-[#9D2235]">Publications</p>
+      <p class="text-xs font-bold uppercase tracking-wider text-brand">Publications</p>
       <h1 class="mt-2 font-serif text-3xl font-bold text-slate-900 sm:text-4xl">
         {data.title}
       </h1>
@@ -37,7 +37,7 @@ const sortedArchive = [...(data.archiveEditions as ArchiveEdition[])].sort(
       <div class="lg:col-span-5">
         <div class="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-slate-900 p-7 text-white shadow-sm">
           <div>
-            <span class="inline-block rounded bg-[#9D2235] px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-white">
+            <span class="inline-block rounded bg-brand px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-white">
               Current Edition
             </span>
             <h2 class="mt-4 font-serif text-2xl font-bold text-white">
@@ -59,7 +59,7 @@ const sortedArchive = [...(data.archiveEditions as ArchiveEdition[])].sort(
                 href={data.currentNewsletter.pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex w-full items-center justify-center rounded-lg bg-[#9D2235] px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#821B2B] transition-colors"
+                class="inline-flex w-full items-center justify-center rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-brand-dark transition-colors"
               >
                 Download {data.currentNewsletter.label} (PDF) &nearr;
               </a>
@@ -75,14 +75,14 @@ const sortedArchive = [...(data.archiveEditions as ArchiveEdition[])].sort(
       <!-- Student Grant Competition Callout -->
       {data.studentGrant?.show && (
         <div class="lg:col-span-7">
-          <div class="flex h-full flex-col justify-between rounded-2xl border border-[#9D2235]/20 bg-[#9D2235]/5 p-7 shadow-sm">
+          <div class="flex h-full flex-col justify-between rounded-2xl border border-brand/20 bg-brand/5 p-7 shadow-sm">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="inline-block rounded bg-[#9D2235] px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-white">
+                <span class="inline-block rounded bg-brand px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-white">
                   {data.studentGrant.badge}
                 </span>
                 {data.studentGrant.fundingAmount && (
-                  <span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-[#9D2235] ring-1 ring-[#9D2235]/20">
+                  <span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-brand ring-1 ring-brand/20">
                     Funding: {data.studentGrant.fundingAmount}
                   </span>
                 )}
@@ -100,7 +100,7 @@ const sortedArchive = [...(data.archiveEditions as ArchiveEdition[])].sort(
                   <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Receipt Deadline
                   </dt>
-                  <dd class="mt-1 font-bold text-[#9D2235]">
+                  <dd class="mt-1 font-bold text-brand">
                     {data.studentGrant.receiptDeadline}
                   </dd>
                 </div>
@@ -114,7 +114,7 @@ const sortedArchive = [...(data.archiveEditions as ArchiveEdition[])].sort(
                       {data.studentGrant.contactEmail && (
                         <a
                           href={`mailto:${data.studentGrant.contactEmail}`}
-                          class="text-[#9D2235] hover:underline"
+                          class="text-brand hover:underline"
                         >
                           {data.studentGrant.contactEmail}
                         </a>
@@ -134,7 +134,7 @@ const sortedArchive = [...(data.archiveEditions as ArchiveEdition[])].sort(
                   href={data.studentGrant.applicationFormUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center rounded-lg bg-[#9D2235] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#821B2B] transition-colors"
+                  class="inline-flex items-center justify-center rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-dark transition-colors"
                 >
                   Download Undergraduate Research Application &amp; Details &nearr;
                 </a>
@@ -167,15 +167,15 @@ const sortedArchive = [...(data.archiveEditions as ArchiveEdition[])].sort(
               href={edition.pdfUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="group flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-sm transition-all hover:border-[#9D2235]/40 hover:shadow-md"
+              class="group flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-sm transition-all hover:border-brand/40 hover:shadow-md"
             >
               <div>
-                <div class="font-serif text-lg font-bold text-slate-900 group-hover:text-[#9D2235] transition-colors">
+                <div class="font-serif text-lg font-bold text-slate-900 group-hover:text-brand transition-colors">
                   {edition.label}
                 </div>
                 <div class="text-xs text-slate-500">PDF Download</div>
               </div>
-              <span class="text-sm font-semibold text-[#9D2235]" aria-hidden="true">
+              <span class="text-sm font-semibold text-brand" aria-hidden="true">
                 &nearr;
               </span>
             </a>

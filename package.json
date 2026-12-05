@@ -12,7 +12,8 @@
     "astro": "astro",
     "check": "astro check",
     "check:links": "node scripts/check-links.mjs",
-    "check:all": "astro check && astro build && node scripts/check-links.mjs"
+    "check:all": "node scripts/check-themes.mjs && astro check && astro build && node scripts/check-links.mjs",
+    "check:themes": "node scripts/check-themes.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

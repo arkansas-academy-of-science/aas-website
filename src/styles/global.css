@@ -1,2 +1,11 @@
 @import "tailwindcss";
+
+/* Site colours. These are the Academy red defaults; the palette chosen in
+   Pages CMS (Site Settings → Colour Theme) overrides them. See src/lib/themes.ts. */
+@theme {
+  --color-brand: #9D2235;
+  --color-brand-dark: #821B2B;
+  --color-brand-light: #FFE4E6;
+  --color-page: #F8FAFC;
+}
 @import "./page-body.css";

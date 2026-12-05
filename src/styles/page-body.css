@@ -30,10 +30,10 @@
 .page-body li { margin: 0.25rem 0; }
 .page-body li > ul,
 .page-body li > ol { margin: 0.25rem 0 0; }
-.page-body a { color: #9d2235; font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
-.page-body a:hover { color: #821b2b; }
+.page-body a { color: var(--color-brand); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+.page-body a:hover { color: var(--color-brand-dark); }
 .page-body strong { font-weight: 600; color: #0f172a; }
-.page-body blockquote { border-left: 4px solid #9d2235; padding-left: 1rem; font-style: italic; color: #475569; }
+.page-body blockquote { border-left: 4px solid var(--color-brand); padding-left: 1rem; font-style: italic; color: #475569; }
 .page-body hr { margin: 2rem 0; border-color: #e2e8f0; }
 .page-body img { max-width: 100%; height: auto; border-radius: 0.75rem; margin: 1.5rem 0; }
 .page-body table { width: 100%; border-collapse: collapse; font-size: 0.875rem; display: block; overflow-x: auto; }

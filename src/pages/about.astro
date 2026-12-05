@@ -7,7 +7,7 @@ import { about } from '../lib/content';
   <!-- Header -->
   <section class="border-b border-slate-200 bg-white">
     <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-      <p class="text-xs font-bold uppercase tracking-wider text-[#9D2235]">Governance &amp; Heritage</p>
+      <p class="text-xs font-bold uppercase tracking-wider text-brand">Governance &amp; Heritage</p>
       <h1 class="mt-2 font-serif text-3xl font-bold text-slate-900 sm:text-4xl">
         About the Academy
       </h1>
@@ -54,13 +54,13 @@ import { about } from '../lib/content';
       <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {about.executiveCommittee.map((officer) => (
           <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p class="text-xs font-bold uppercase tracking-wider text-[#9D2235]">{officer.role}</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-brand">{officer.role}</p>
             <h3 class="mt-1 font-serif text-lg font-bold text-slate-900">{officer.name}</h3>
             <p class="mt-1 text-sm text-slate-600">{officer.institution}</p>
             {officer.email?.map((address) => (
               <a
                 href={`mailto:${address}`}
-                class="mt-1 block break-all text-xs font-medium text-slate-500 first-of-type:mt-3 hover:text-[#9D2235] transition-colors"
+                class="mt-1 block break-all text-xs font-medium text-slate-500 first-of-type:mt-3 hover:text-brand transition-colors"
               >
                 {address}
               </a>
@@ -95,7 +95,7 @@ import { about } from '../lib/content';
                       chair.email.map((address) => (
                         <a
                           href={`mailto:${address}`}
-                          class="block font-medium text-[#9D2235] hover:underline"
+                          class="block font-medium text-brand hover:underline"
                         >
                           {address}
                         </a>

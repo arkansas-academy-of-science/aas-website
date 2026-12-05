@@ -24,11 +24,11 @@ const presidents = data.pastPresidents as PastPresident[];
   <!-- Page Header -->
   <section class="border-b border-slate-200 bg-white">
     <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-      <p class="text-xs font-bold uppercase tracking-wider text-[#9D2235]">Founded 1917</p>
+      <p class="text-xs font-bold uppercase tracking-wider text-brand">Founded 1917</p>
       <h1 class="mt-2 font-serif text-3xl font-bold text-slate-900 sm:text-4xl">
         {data.title}
       </h1>
-      <blockquote class="mt-5 max-w-3xl border-l-4 border-[#9D2235] pl-4 font-serif text-lg italic leading-relaxed text-slate-700">
+      <blockquote class="mt-5 max-w-3xl border-l-4 border-brand pl-4 font-serif text-lg italic leading-relaxed text-slate-700">
         &ldquo;{data.objectives}&rdquo;
       </blockquote>
     </div>
@@ -64,13 +64,13 @@ const presidents = data.pastPresidents as PastPresident[];
                   href={doc.fileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="group block rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all hover:border-[#9D2235]/40 hover:shadow-md"
+                  class="group block rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all hover:border-brand/40 hover:shadow-md"
                 >
                   <div class="flex items-start justify-between gap-2">
-                    <h3 class="font-semibold text-slate-900 group-hover:text-[#9D2235] transition-colors">
+                    <h3 class="font-semibold text-slate-900 group-hover:text-brand transition-colors">
                       {doc.title}
                     </h3>
-                    <span class="text-sm font-semibold text-[#9D2235]" aria-hidden="true">&nearr;</span>
+                    <span class="text-sm font-semibold text-brand" aria-hidden="true">&nearr;</span>
                   </div>
                   {doc.description && (
                     <p class="mt-1 text-xs text-slate-500">{doc.description}</p>
@@ -108,7 +108,7 @@ const presidents = data.pastPresidents as PastPresident[];
         {presidents.map((president) => (
           <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
             <span class="font-medium text-slate-900 text-sm">{president.name}</span>
-            <span class="shrink-0 rounded-md bg-slate-100 px-2 py-0.5 font-serif text-xs font-bold text-[#9D2235]">
+            <span class="shrink-0 rounded-md bg-slate-100 px-2 py-0.5 font-serif text-xs font-bold text-brand">
               {president.year}
             </span>
           </div>

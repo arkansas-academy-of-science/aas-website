@@ -6,13 +6,13 @@ import { home, upcomingMeeting as meeting, site } from '../lib/content';
 <Layout title="Home">
   <!-- Action-Oriented Hero Section -->
   <section class="relative overflow-hidden bg-slate-900 text-white">
-    <div class="absolute inset-0 bg-gradient-to-br from-[#9D2235]/90 via-slate-900 to-slate-950"></div>
+    <div class="absolute inset-0 bg-gradient-to-br from-brand/90 via-slate-900 to-slate-950"></div>
 
     <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <div class="grid items-center gap-10 lg:grid-cols-12">
         <!-- Academy Mission Intro -->
         <div class="lg:col-span-7">
-          <p class="inline-block rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-rose-100">
+          <p class="inline-block rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brand-light">
             {home.heroBadge}
           </p>
           <h1 class="mt-4 font-serif text-3xl font-bold tracking-tight text-white sm:text-5xl">
@@ -26,7 +26,7 @@ import { home, upcomingMeeting as meeting, site } from '../lib/content';
         <!-- Upcoming Annual Meeting Spotlight Card -->
         <div class="lg:col-span-5">
           <div class="rounded-2xl border border-white/15 bg-white p-6 text-slate-900 shadow-xl sm:p-8">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#9D2235]">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand">
               Upcoming Conference
             </span>
             <h2 class="mt-1 font-serif text-2xl font-bold text-slate-900">
@@ -44,7 +44,7 @@ import { home, upcomingMeeting as meeting, site } from '../lib/content';
               </div>
               <div class="flex justify-between gap-4">
                 <dt class="font-medium text-slate-500">Abstracts Due</dt>
-                <dd class="text-right font-semibold text-[#9D2235]">{meeting.abstractDeadline}</dd>
+                <dd class="text-right font-semibold text-brand">{meeting.abstractDeadline}</dd>
               </div>
             </dl>
 
@@ -52,7 +52,7 @@ import { home, upcomingMeeting as meeting, site } from '../lib/content';
             <div class="mt-5 flex flex-col gap-2.5">
               <a
                 href={meeting.registerUrl}
-                class="inline-flex w-full items-center justify-center rounded-lg bg-[#9D2235] px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#821B2B] transition-colors"
+                class="inline-flex w-full items-center justify-center rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-dark transition-colors"
               >
                 Register for Meeting
               </a>
@@ -74,7 +74,7 @@ import { home, upcomingMeeting as meeting, site } from '../lib/content';
 
             <a
               href="/meetings"
-              class="mt-4 block text-center text-xs font-medium text-slate-500 hover:text-[#9D2235] transition-colors"
+              class="mt-4 block text-center text-xs font-medium text-slate-500 hover:text-brand transition-colors"
             >
               View full conference details &amp; past archive &rarr;
             </a>
@@ -89,7 +89,7 @@ import { home, upcomingMeeting as meeting, site } from '../lib/content';
     <div class="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-8 sm:px-6 md:grid-cols-4 lg:px-8">
       {home.quickStats.map((stat) => (
         <div class="text-center">
-          <div class="font-serif text-2xl font-bold text-[#9D2235] sm:text-3xl">{stat.value}</div>
+          <div class="font-serif text-2xl font-bold text-brand sm:text-3xl">{stat.value}</div>
           <div class="mt-1 text-xs font-medium uppercase tracking-wide text-slate-600">{stat.label}</div>
         </div>
       ))}
@@ -111,9 +111,9 @@ import { home, upcomingMeeting as meeting, site } from '../lib/content';
         <div class="mt-8 grid gap-4 sm:grid-cols-2">
           <a
             href="/membership"
-            class="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm hover:border-[#9D2235]/40 transition-colors"
+            class="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm hover:border-brand/40 transition-colors"
           >
-            <h3 class="font-serif text-lg font-bold text-slate-900 group-hover:text-[#9D2235]">
+            <h3 class="font-serif text-lg font-bold text-slate-900 group-hover:text-brand">
               Membership &amp; Awards &rarr;
             </h3>
             <p class="mt-1.5 text-sm text-slate-600">
@@ -123,9 +123,9 @@ import { home, upcomingMeeting as meeting, site } from '../lib/content';
 
           <a
             href="/about"
-            class="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm hover:border-[#9D2235]/40 transition-colors"
+            class="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm hover:border-brand/40 transition-colors"
           >
-            <h3 class="font-serif text-lg font-bold text-slate-900 group-hover:text-[#9D2235]">
+            <h3 class="font-serif text-lg font-bold text-slate-900 group-hover:text-brand">
               Officers &amp; Governance &rarr;
             </h3>
             <p class="mt-1.5 text-sm text-slate-600">
