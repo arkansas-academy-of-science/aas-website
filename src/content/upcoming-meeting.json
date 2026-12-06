@@ -16,7 +16,7 @@
   "overview": "Join faculty, students, and researchers from across Arkansas for the 109th Annual Meeting of the Arkansas Academy of Science at Southern Arkansas University.",
   "studentAwards": "Students commonly present results of their research at the annual meetings of the Arkansas Academy of Science. Categories for oral presentations include Life Sciences and Physical Sciences, at both Undergraduate and Graduate levels. Certificates and cash awards may be given for 1st place ($100), 2nd place ($50), and 3rd place ($50). Awards may also be given for Best Undergraduate Poster and Best Graduate Poster in Life Sciences and Physical Sciences.",
   "abstracts": {
-    "open": true,
+    "open": false,
     "deadline": "2027-03-15",
     "wordLimit": 250,
     "awardCategories": [
