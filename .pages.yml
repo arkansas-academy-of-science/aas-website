@@ -117,20 +117,20 @@ content:
       - name: scheduleNote
         label: General Timing Note
         type: string
-      - name: abstractDeadline
-        label: Abstract / Receipt Deadline
-        type: string
       - name: registrationDeadline
         label: Early Registration Deadline
         type: string
-      - name: registerUrl
-        label: Registration / Info Link (URL)
+      - name: meetingWebsiteUrl
+        label: Host's Meeting Website (URL)
+        description: The host university's page for this year's meeting, e.g. https://www.saumag.edu/aas2026/. Leave empty if there isn't one yet.
         type: string
-      - name: abstractUrl
-        label: Abstract Submission Link (URL)
+      - name: registerUrl
+        label: Registration Link (URL)
+        description: Usually the "Register" page on the host's meeting website. Leave empty until registration opens; the button then shows "Opens soon".
         type: string
       - name: scheduleUrl
-        label: Schedule / Program Link (URL or uploaded PDF)
+        label: Schedule / Program Link (URL)
+        description: The host's schedule page or the program PDF. Leave empty until it is published; the button then shows "Opens soon".
         type: string
       - name: contactName
         label: Meeting Contact Name
@@ -159,6 +159,33 @@ content:
       - name: studentAwards
         label: Student Presentation Awards Description
         type: text
+      - name: abstracts
+        label: Abstract Submission (form on this website)
+        type: object
+        fields:
+          - name: open
+            label: Accept abstracts now
+            description: Turn on to open the form at /submit-abstract. It also closes automatically after the deadline.
+            type: boolean
+          - name: deadline
+            label: Deadline (form closes at 11:59 pm Central that day)
+            type: date
+          - name: wordLimit
+            label: Word limit for the abstract
+            type: number
+          - name: sections
+            label: Sections authors can choose from
+            description: One section per entry, e.g. "Biology". If the list is empty, the form does not ask for a section.
+            type: string
+            list: true
+          - name: awardCategories
+            label: Student award categories
+            description: Shown to students who enter the award competition, e.g. "Life Sciences", "Physical Sciences".
+            type: string
+            list: true
+          - name: instructions
+            label: Instructions shown at the top of the form
+            type: text
 
   # 4. Past Meetings Archive (1932–Present)
   - name: meetings-archive

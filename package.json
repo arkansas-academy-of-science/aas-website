@@ -12,8 +12,9 @@
     "astro": "astro",
     "check": "astro check",
     "check:links": "node scripts/check-links.mjs",
-    "check:all": "node scripts/check-themes.mjs && astro check && astro build && node scripts/check-links.mjs",
-    "check:themes": "node scripts/check-themes.mjs"
+    "check:all": "node scripts/check-themes.mjs && astro check && tsc -p worker && astro build && node scripts/check-links.mjs",
+    "check:themes": "node scripts/check-themes.mjs",
+    "check:worker": "tsc -p worker"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -22,7 +23,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@cloudflare/workers-types": "^5.20261203.1",
     "@types/node": "^22.20.7",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "wrangler": "^4.171.0"
   }
 }

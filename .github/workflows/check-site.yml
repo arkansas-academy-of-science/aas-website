@@ -43,6 +43,9 @@ jobs:
       - name: Check code
         run: npx astro check
 
+      - name: Check Worker code (abstract form and organizer page)
+        run: npx tsc -p worker
+
       - name: Build and validate content
         run: npm run build
 

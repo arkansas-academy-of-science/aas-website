@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import MeetingActions from '../components/MeetingActions.astro';
 import { upcomingMeeting as meeting, meetingsArchive as archiveData } from '../lib/content';
 
 interface ArchiveMeeting {
@@ -50,28 +51,8 @@ const decades = Array.from(decadesMap.entries());
       )}
 
       <!-- Action Buttons -->
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a
-          id="register"
-          href={meeting.registerUrl}
-          class="inline-flex items-center justify-center rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-dark transition-colors"
-        >
-          Register / Meeting Info
-        </a>
-        <a
-          id="abstracts"
-          href={meeting.abstractUrl}
-          class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors"
-        >
-          Submit Abstract
-        </a>
-        <a
-          id="schedule"
-          href={meeting.scheduleUrl}
-          class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors"
-        >
-          View Schedule / Program
-        </a>
+      <div class="mt-6">
+        <MeetingActions layout="header" />
       </div>
     </div>
   </section>
@@ -98,7 +79,7 @@ const decades = Array.from(decadesMap.entries());
             </div>
             <div class="flex flex-col justify-between gap-1 py-3 sm:flex-row">
               <dt class="font-medium text-slate-500">Abstract / Receipt Deadline</dt>
-              <dd class="font-semibold text-brand">{meeting.abstractDeadline}</dd>
+              <dd class="font-semibold text-brand">{meeting.abstracts.deadlineText ?? 'TBA'}</dd>
             </div>
             {meeting.contactName && (
               <div class="flex flex-col justify-between gap-1 py-3 sm:flex-row">

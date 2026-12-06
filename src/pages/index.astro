@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import MeetingActions from '../components/MeetingActions.astro';
 import { home, upcomingMeeting as meeting, site } from '../lib/content';
 ---
 
@@ -44,32 +45,13 @@ import { home, upcomingMeeting as meeting, site } from '../lib/content';
               </div>
               <div class="flex justify-between gap-4">
                 <dt class="font-medium text-slate-500">Abstracts Due</dt>
-                <dd class="text-right font-semibold text-brand">{meeting.abstractDeadline}</dd>
+                <dd class="text-right font-semibold text-brand">{meeting.abstracts.deadlineText ?? 'TBA'}</dd>
               </div>
             </dl>
 
             <!-- Primary Conference Actions -->
-            <div class="mt-5 flex flex-col gap-2.5">
-              <a
-                href={meeting.registerUrl}
-                class="inline-flex w-full items-center justify-center rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-dark transition-colors"
-              >
-                Register for Meeting
-              </a>
-              <div class="grid grid-cols-2 gap-2.5">
-                <a
-                  href={meeting.abstractUrl}
-                  class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors"
-                >
-                  Submit Abstract
-                </a>
-                <a
-                  href={meeting.scheduleUrl}
-                  class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors"
-                >
-                  Schedule
-                </a>
-              </div>
+            <div class="mt-5">
+              <MeetingActions layout="card" />
             </div>
 
             <a

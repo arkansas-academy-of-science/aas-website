@@ -17,6 +17,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'astro/zod';
 import { defaultTheme, themeNames } from './themes';
+import { TURNSTILE_SITE_KEY, TURNSTILE_TEST_KEY } from './settings';
 
 import siteJson from '../content/site.json';
 import homeJson from '../content/home.json';
@@ -129,10 +130,9 @@ const upcomingMeetingSchema = z.object({
   location: optional(z.string()),
   dates: optional(z.string()),
   scheduleNote: optional(z.string()),
-  abstractDeadline: optional(z.string()),
   registrationDeadline: optional(z.string()),
+  meetingWebsiteUrl: optional(link),
   registerUrl: optional(link),
-  abstractUrl: optional(link),
   scheduleUrl: optional(link),
   contactName: optional(text),
   contactEmail: optional(email),
@@ -143,6 +143,25 @@ const upcomingMeetingSchema = z.object({
   keynoteTitle: optional(z.string()),
   overview: optional(z.string()),
   studentAwards: optional(z.string()),
+  abstracts: z
+    .object({
+      open: z.boolean().default(false),
+      deadline: optional(
+        z.string().regex(/^\d{4}-\d{2}-\d{2}/, 'Pick the deadline with the date picker.').transform((d) => d.slice(0, 10)),
+      ),
+      wordLimit: z.preprocess(blankToUndefined, z.coerce.number().int().min(50).max(2000).default(250)),
+      sections: z.array(z.string().trim().min(1)).default([]),
+      awardCategories: z.array(z.string().trim().min(1)).default([]),
+      instructions: optional(z.string()),
+    })
+    .default({ open: false, wordLimit: 250, sections: [], awardCategories: [] })
+    .transform((a) => ({
+      ...a,
+      /** e.g. "March 15, 2027" */
+      deadlineText: a.deadline
+        ? new Date(`${a.deadline}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+        : undefined,
+    })),
 });
 
 const meetingsArchiveSchema = z.object({
@@ -262,6 +281,8 @@ function findPlaceholders(file: string, value: unknown, path: (string | number)[
     if (PLACEHOLDER.test(value)) warnings.push(`${where}: placeholder text "${value}"`);
     else if (value.startsWith('#') && /url$/i.test(String(path.at(-1))))
       warnings.push(`${where}: placeholder link "${value}"`);
+    else if (/arkansasacademyofscience\.org\/[^?#]*\.html?\b/i.test(value))
+      warnings.push(`${where}: links to a page on the OLD website ("${value}"), which will disappear when the domain moves to the new site`);
   } else if (Array.isArray(value)) {
     value.forEach((v, i) => findPlaceholders(file, v, [...path, `item ${i + 1}`]));
   } else if (value && typeof value === 'object') {
@@ -303,6 +324,15 @@ if (errors.length) {
   throw new Error(
     `\n\n✗ Content errors. The site was NOT published. Fix these in Pages CMS and save again:\n\n${errors.join('\n\n')}\n`,
   );
+}
+
+if (upcomingMeeting.abstracts?.open) {
+  if (TURNSTILE_SITE_KEY === TURNSTILE_TEST_KEY)
+    warnings.push('Abstract submission is open but the spam check uses Cloudflare\'s TEST key (src/lib/settings.ts). Set the real site key.');
+  if (!upcomingMeeting.abstracts.sections.length)
+    warnings.push('src/content/upcoming-meeting.json → abstracts: submission is open but no sections are listed, so authors cannot choose one.');
+  if (!upcomingMeeting.abstracts.deadline)
+    warnings.push('src/content/upcoming-meeting.json → abstracts: submission is open but has no deadline, so it never closes automatically.');
 }
 
 // Print each warning once per build.

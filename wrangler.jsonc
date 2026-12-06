@@ -1,7 +1,21 @@
 {
   "name": "aas-website",
   "compatibility_date": "2026-12-03",
+  // Worker code: abstract submissions + organizer page. Everything else is the static site in dist/.
+  "main": "worker/index.ts",
   "assets": {
-    "directory": "./dist"
-  }
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/organizers", "/organizers/*"]
+  },
+  // Database for abstract submissions. Created in the Cloudflare dashboard (Storage & Databases → D1).
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "aas-website-db",
+      "database_id": "647f9059-fc73-454a-9824-855af7adc965"
+    }
+  ],
+  // Secrets (set in the dashboard, not here): TURNSTILE_SECRET_KEY, ORGANIZER_PASSWORD
+  "observability": { "enabled": true }
 }

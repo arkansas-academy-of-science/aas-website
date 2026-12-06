@@ -9,6 +9,7 @@ export type ExtraPage = CollectionEntry<'pages'>;
 const RESERVED = new Set([
   'index', 'about', 'meetings', 'journal', 'newsletter', 'history', 'membership',
   'uploads', 'images', '_astro', 'favicon', '404',
+  'submit-abstract', 'organizers', 'api',
 ]);
 
 let cache: ExtraPage[] | undefined;

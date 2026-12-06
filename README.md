@@ -28,3 +28,11 @@ Every change, including edits saved in Pages CMS, is checked in two places:
 To run the same checks locally: `npm run check:all`.
 
 When you add or rename a field in `.pages.yml`, make the same change in `src/lib/content.ts`.
+
+## Abstract submission (form on this site)
+
+- **Form:** `/submit-abstract` (`src/pages/submit-abstract.astro`). Organizers control it in Pages CMS → *Upcoming Annual Meeting → Abstract Submission*: open/closed, deadline (closes at 11:59 pm Central), word limit, sections, award categories, instructions.
+- **Organizer page:** `/organizers` lists submissions and downloads a spreadsheet (CSV). It is protected by the `ORGANIZER_PASSWORD` secret (any user name works). Change the password in Cloudflare → Workers & Pages → aas-website → Settings → Variables and Secrets.
+- **Server code:** `worker/index.ts` (Cloudflare Worker). Submissions are stored in the D1 database `aas-website-db` (binding `DB` in `wrangler.jsonc`). "Remove" hides a submission; it is not erased and its reference number is never reused.
+- **Spam check:** Cloudflare Turnstile. The public site key is in `src/lib/settings.ts`; the secret is the `TURNSTILE_SECRET_KEY` Worker secret. When the domain moves, make sure the new hostname is listed on the Turnstile widget.
+- **Test locally:** create `.dev.vars` with `ORGANIZER_PASSWORD=...`, run `npm run build`, then `npx wrangler dev --local`. The spam check is skipped on localhost only.

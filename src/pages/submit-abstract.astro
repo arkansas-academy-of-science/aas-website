@@ -1,0 +1,231 @@
+---
+/**
+ * Abstract submission form for the upcoming Annual Meeting.
+ * Settings (open, deadline, word limit, sections, award categories,
+ * instructions) are edited in Pages CMS → Upcoming Annual Meeting →
+ * Abstract Submission. Submissions go to the Worker (worker/index.ts).
+ */
+import Layout from '../layouts/Layout.astro';
+import { upcomingMeeting as meeting } from '../lib/content';
+import { TURNSTILE_SITE_KEY } from '../lib/settings';
+
+const a = meeting.abstracts;
+const deadlineText = a.deadlineText;
+const field = 'mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20';
+const label = 'block text-sm font-semibold text-slate-800';
+const hint = 'mt-1 text-xs text-slate-500';
+---
+
+<Layout title="Submit an Abstract" description={`Submit an abstract for the ${meeting.edition} of the Arkansas Academy of Science.`}>
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+      <p class="text-xs font-bold uppercase tracking-wider text-brand">{meeting.edition} ({meeting.year})</p>
+      <h1 class="mt-2 font-serif text-3xl font-bold text-slate-900 sm:text-4xl">Submit an Abstract</h1>
+      <p class="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">
+        {meeting.hostUniversity}{meeting.dates && `, ${meeting.dates}`}.
+        {deadlineText && <> Deadline: <strong class="text-brand">{deadlineText}</strong> (11:59 pm Central).</>}
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
+    <!-- Shown when submission is closed (turned off, or after the deadline). -->
+    <div id="closed" class:list={['rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm', a.open && 'hidden']}>
+      <h2 class="font-serif text-2xl font-bold text-slate-900">Abstract submission is closed</h2>
+      <p class="mt-2 text-sm text-slate-600">
+        {a.open ? 'The deadline has passed.' : 'Submission for this meeting has not opened yet, or has closed.'}
+        Questions? Contact {meeting.contactName ?? 'the meeting organizers'}
+        {meeting.contactEmail && <> at <a class="text-brand underline" href={`mailto:${meeting.contactEmail}`}>{meeting.contactEmail}</a></>}.
+      </p>
+    </div>
+
+    <!-- Shown after a successful submission. -->
+    <div id="done" class="hidden rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm" role="status" aria-live="polite">
+      <h2 class="font-serif text-2xl font-bold text-slate-900">Abstract received</h2>
+      <p class="mt-2 text-sm text-slate-600">Your reference number is</p>
+      <p id="done-ref" class="mt-1 font-mono text-2xl font-bold text-brand"></p>
+      <p class="mt-3 text-sm text-slate-600">Please save it and include it in any message to the organizers about this abstract.</p>
+      <p id="done-dup" class="mt-3 hidden text-sm text-slate-500">This abstract was already submitted, so it was not saved a second time.</p>
+      <a href="/submit-abstract" class="mt-6 inline-block text-sm font-semibold text-brand hover:underline">Submit another abstract</a>
+    </div>
+
+    {a.open && (
+      <form id="abstract-form" class="space-y-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8" novalidate
+        data-deadline={a.deadline ?? ''} data-word-limit={a.wordLimit}>
+        {a.instructions && <div class="whitespace-pre-line rounded-lg bg-slate-50 p-4 text-sm leading-relaxed text-slate-700">{a.instructions}</div>}
+
+        <fieldset class="space-y-4">
+          <legend class="font-serif text-xl font-bold text-slate-900">Presenting author</legend>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class={label}>Full name <input name="presenterName" required autocomplete="name" class={field} /></label>
+            <label class={label}>Email <input name="presenterEmail" type="email" required autocomplete="email" class={field} /></label>
+          </div>
+          <label class={label}>Institution <input name="presenterInstitution" required autocomplete="organization" class={field} /></label>
+          <label class={label}>Co-authors and affiliations <span class="font-normal text-slate-500">(optional)</span>
+            <textarea name="coauthors" rows="3" class={field} placeholder="One per line, e.g. Jane Doe, Hendrix College"></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset class="space-y-4">
+          <legend class="font-serif text-xl font-bold text-slate-900">Presentation</legend>
+          <label class={label}>Title <input name="title" required class={field} /></label>
+          {a.sections.length > 0 && (
+            <label class={label}>Section
+              <select name="section" required class={field}>
+                <option value="">Choose a section…</option>
+                {a.sections.map((s) => <option>{s}</option>)}
+              </select>
+            </label>
+          )}
+          <div>
+            <span class={label}>Presentation type</span>
+            <div class="mt-2 flex gap-6 text-sm">
+              <label class="flex items-center gap-2"><input type="radio" name="presentationType" value="oral" required /> Oral</label>
+              <label class="flex items-center gap-2"><input type="radio" name="presentationType" value="poster" /> Poster</label>
+            </div>
+          </div>
+          <label class={label}>Equipment needs <span class="font-normal text-slate-500">(optional)</span>
+            <input name="equipment" class={field} placeholder="e.g. projector with HDMI, easel" />
+          </label>
+        </fieldset>
+
+        <fieldset class="space-y-4">
+          <legend class="font-serif text-xl font-bold text-slate-900">Student presenters</legend>
+          <label class={label}>Are you a student?
+            <select name="studentStatus" required class={field}>
+              <option value="">Choose…</option>
+              <option value="undergraduate">Yes, undergraduate</option>
+              <option value="graduate">Yes, graduate</option>
+              <option value="none">No</option>
+            </select>
+          </label>
+          <div id="student-fields" class="hidden space-y-4">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <label class={label}>Faculty advisor <input name="advisorName" class={field} /></label>
+              <label class={label}>Advisor email <span class="font-normal text-slate-500">(optional)</span><input name="advisorEmail" type="email" class={field} /></label>
+            </div>
+            <label class="flex items-start gap-2 text-sm text-slate-800">
+              <input type="checkbox" name="awardCompetition" class="mt-1" />
+              <span>Enter this presentation in the student award competition</span>
+            </label>
+            {a.awardCategories.length > 0 && (
+              <label id="award-category" class:list={[label, 'hidden']}>Award category
+                <select name="awardCategory" class={field}>
+                  <option value="">Choose a category…</option>
+                  {a.awardCategories.map((c) => <option>{c}</option>)}
+                </select>
+              </label>
+            )}
+          </div>
+        </fieldset>
+
+        <fieldset class="space-y-2">
+          <legend class="font-serif text-xl font-bold text-slate-900">Abstract</legend>
+          <textarea name="abstract" required rows="12" class={field}></textarea>
+          <p class={hint}><span id="word-count">0</span> / {a.wordLimit} words. Plain text; paste from your document.</p>
+        </fieldset>
+
+        <div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY}></div>
+
+        <p id="form-error" class="hidden rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800" role="alert"></p>
+
+        <button type="submit" class="inline-flex w-full items-center justify-center rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-dark disabled:opacity-60 sm:w-auto">
+          Submit abstract
+        </button>
+      </form>
+    )}
+  </section>
+
+  {a.open && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+</Layout>
+
+<script>
+  const form = document.getElementById('abstract-form') as HTMLFormElement | null;
+  if (form) {
+    const $ = <T extends Element>(sel: string) => form.querySelector(sel) as T;
+    const limit = Number(form.dataset.wordLimit);
+    const deadline = form.dataset.deadline;
+
+    // Close the form after the deadline (end of day, Central time), even if the site wasn't rebuilt.
+    if (deadline) {
+      const end = new Date(`${deadline}T00:00:00Z`);
+      end.setUTCDate(end.getUTCDate() + 1);
+      end.setUTCHours(6);
+      if (new Date() > end) {
+        form.remove();
+        document.getElementById('closed')?.classList.remove('hidden');
+      }
+    }
+
+    // Live word count
+    const textarea = $<HTMLTextAreaElement>('[name=abstract]');
+    const counter = document.getElementById('word-count')!;
+    const update = () => {
+      const n = (textarea.value.trim().match(/\S+/g) ?? []).length;
+      counter.textContent = String(n);
+      const over = n > limit;
+      counter.parentElement!.classList.toggle('text-red-700', over);
+      counter.parentElement!.classList.toggle('font-semibold', over);
+      counter.parentElement!.classList.toggle('text-slate-500', !over);
+    };
+    textarea.addEventListener('input', update);
+
+    // Student-only fields
+    const status = $<HTMLSelectElement>('[name=studentStatus]');
+    const award = $<HTMLInputElement>('[name=awardCompetition]');
+    const category = document.getElementById('award-category');
+    const sync = () => {
+      const student = status.value === 'undergraduate' || status.value === 'graduate';
+      document.getElementById('student-fields')!.classList.toggle('hidden', !student);
+      $<HTMLInputElement>('[name=advisorName]').required = student;
+      category?.classList.toggle('hidden', !(student && award.checked));
+      const cat = category?.querySelector('select');
+      if (cat) cat.required = student && award.checked;
+    };
+    status.addEventListener('change', sync);
+    award.addEventListener('change', sync);
+
+    const error = document.getElementById('form-error')!;
+    const showError = (msg: string) => {
+      error.textContent = msg;
+      error.classList.remove('hidden');
+      error.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      error.classList.add('hidden');
+      if (!form.reportValidity()) return;
+      const words = (textarea.value.trim().match(/\S+/g) ?? []).length;
+      if (words > limit) return showError(`The abstract has ${words} words; the limit is ${limit}.`);
+
+      const data = Object.fromEntries(new FormData(form)) as Record<string, unknown>;
+      data.awardCompetition = award.checked;
+      data.turnstileToken = data['cf-turnstile-response'] ?? '';
+      delete data['cf-turnstile-response'];
+
+      const button = form.querySelector('button[type=submit]') as HTMLButtonElement;
+      button.disabled = true;
+      button.textContent = 'Submitting…';
+      try {
+        const res = await fetch('/api/abstracts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const result = await res.json().catch(() => ({}));
+        if (!res.ok || !result.ref) throw new Error(result.error ?? 'Submission failed. Please try again.');
+        form.remove();
+        document.getElementById('done-ref')!.textContent = result.ref;
+        if (result.duplicate) document.getElementById('done-dup')!.classList.remove('hidden');
+        document.getElementById('done')!.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        showError((err as Error).message);
+        (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
+        button.disabled = false;
+        button.textContent = 'Submit abstract';
+      }
+    });
+  }
+</script>

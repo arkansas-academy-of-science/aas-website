@@ -1,0 +1,73 @@
+---
+/**
+ * Register / Submit Abstract / Schedule buttons for the upcoming Annual Meeting.
+ * Links come from Pages CMS (Upcoming Annual Meeting). Submit Abstract goes to
+ * this site's own form (/submit-abstract) when submission is turned on. An empty link shows a
+ * greyed-out "Opens soon" button instead of a link that goes nowhere.
+ * Links to other websites (usually the host university's meeting site) open
+ * in a new tab.
+ */
+import { upcomingMeeting as meeting } from '../lib/content';
+
+interface Props {
+  layout: 'card' | 'header';
+}
+const { layout } = Astro.props;
+
+const isExternal = (url?: string) => !!url && /^https?:\/\//.test(url);
+
+const actions = [
+  { id: 'register', label: layout === 'card' ? 'Register for Meeting' : 'Register', url: meeting.registerUrl, primary: true },
+  { id: 'abstracts', label: 'Submit Abstract', url: meeting.abstracts.open ? '/submit-abstract' : undefined, primary: false },
+  { id: 'schedule', label: layout === 'card' ? 'Schedule' : 'Schedule / Program', url: meeting.scheduleUrl, primary: false },
+];
+
+const base = 'inline-flex items-center justify-center gap-1.5 rounded-lg text-sm font-semibold transition-colors';
+const size = layout === 'card' ? 'px-3 py-2' : 'px-5 py-2.5';
+const styles = {
+  primary: 'bg-brand text-white shadow-sm hover:bg-brand-dark',
+  secondary: 'border border-slate-300 bg-white text-slate-800 hover:bg-slate-50',
+  disabled: 'cursor-not-allowed border border-dashed border-slate-300 bg-slate-50 text-slate-400',
+};
+---
+
+<div class:list={[layout === 'card' ? 'grid grid-cols-2 gap-2.5' : 'flex flex-wrap gap-3']}>
+  {actions.map((action) =>
+    action.url ? (
+      <a
+        id={layout === 'header' ? action.id : undefined}
+        href={action.url}
+        target={isExternal(action.url) ? '_blank' : undefined}
+        rel={isExternal(action.url) ? 'noopener noreferrer' : undefined}
+        class:list={[base, size, action.primary ? styles.primary : styles.secondary, layout === 'card' && action.primary && 'col-span-2 py-2.5']}
+      >
+        {action.label}
+        {isExternal(action.url) && <span aria-hidden="true">&nearr;</span>}
+      </a>
+    ) : (
+      <span
+        id={layout === 'header' ? action.id : undefined}
+        aria-disabled="true"
+        title="Not open yet"
+        class:list={[base, size, styles.disabled, layout === 'card' && 'flex-col gap-0 leading-tight', layout === 'card' && action.primary && 'col-span-2']}
+      >
+        {action.label}
+        <span class="text-xs font-medium">{layout === 'card' ? 'Opens soon' : '· Opens soon'}</span>
+      </span>
+    ),
+  )}
+</div>
+
+{meeting.meetingWebsiteUrl && (
+  <a
+    href={meeting.meetingWebsiteUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class:list={[
+      'inline-block text-sm font-medium text-brand hover:underline',
+      layout === 'card' ? 'mt-3 w-full text-center text-xs' : 'mt-3',
+    ]}
+  >
+    Visit the host's meeting website &nearr;
+  </a>
+)}
