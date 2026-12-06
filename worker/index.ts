@@ -35,13 +35,42 @@ const settings: Settings = (meeting as { abstracts?: Settings }).abstracts ?? {}
 const YEAR = Number((meeting as { year: number }).year);
 const PREFIX = `AAS${String(YEAR).slice(-2)}`;
 
+/** Same security headers as public/_headers, for responses the Worker builds itself. */
+const SECURITY_HEADERS: Record<string, string> = {
+  'Strict-Transport-Security': 'max-age=31536000',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+  'Cross-Origin-Opener-Policy': 'same-origin',
+};
+/** Organizer page: its own small inline style and confirm() script only. */
+const ORGANIZER_CSP =
+  "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'";
+const API_CSP = "default-src 'none'; frame-ancestors 'none'";
+
+function secure(response: Response, csp?: string): Response {
+  const res = new Response(response.body, response);
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) res.headers.set(k, v);
+  if (csp) res.headers.set('Content-Security-Policy', csp);
+  return res;
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname.startsWith('/api/')) return secure(await route(request, env, url), API_CSP);
+    if (url.pathname === '/organizers' || url.pathname.startsWith('/organizers/'))
+      return secure(await route(request, env, url), ORGANIZER_CSP);
+    return secure(await route(request, env, url));
+  },
+} satisfies ExportedHandler<Env>;
+
+async function route(request: Request, env: Env, url: URL): Promise<Response> {
     try {
       if (url.pathname === '/api/abstracts' && request.method === 'POST') return await submit(request, env);
       if (url.pathname === '/organizers' || url.pathname.startsWith('/organizers/')) {
-        const denied = checkOrganizer(request, env);
+        const denied = await checkOrganizer(request, env);
         if (denied) return denied;
         if (url.pathname === '/organizers/export.csv') return await exportCsv(env);
         if (url.pathname === '/organizers/delete' && request.method === 'POST') return await remove(request, env);
@@ -52,8 +81,7 @@ export default {
       console.error(err);
       return json({ error: 'Something went wrong on our side. Please try again in a few minutes.' }, 500);
     }
-  },
-} satisfies ExportedHandler<Env>;
+}
 
 // ---------------------------------------------------------------------------
 // Database
@@ -64,6 +92,9 @@ async function ensureSchema(db: D1Database) {
   if (schemaReady) return;
   await db.exec(
     'CREATE TABLE IF NOT EXISTS submissions (id INTEGER PRIMARY KEY AUTOINCREMENT, ref TEXT UNIQUE NOT NULL, meeting_year INTEGER NOT NULL, created_at TEXT NOT NULL, presenter_name TEXT NOT NULL, presenter_email TEXT NOT NULL, presenter_institution TEXT NOT NULL, coauthors TEXT, title TEXT NOT NULL, section TEXT, presentation_type TEXT NOT NULL, student_status TEXT NOT NULL, award_competition INTEGER NOT NULL DEFAULT 0, award_category TEXT, advisor_name TEXT, advisor_email TEXT, abstract TEXT NOT NULL, word_count INTEGER NOT NULL, equipment TEXT, deleted INTEGER NOT NULL DEFAULT 0)',
+  );
+  await db.exec(
+    'CREATE TABLE IF NOT EXISTS login_failures (client TEXT NOT NULL, at INTEGER NOT NULL)',
   );
   schemaReady = true;
 }
@@ -192,8 +223,31 @@ async function submit(request: Request, env: Env): Promise<Response> {
 // Organizers
 // ---------------------------------------------------------------------------
 
-function checkOrganizer(request: Request, env: Env): Response | null {
+/** Wrong passwords allowed per visitor before a lockout, and the lockout length. */
+const MAX_FAILURES = 5;
+const LOCKOUT_MINUTES = 15;
+
+/** A one-way fingerprint of the visitor's IP address, so raw addresses are never stored. */
+async function clientId(request: Request) {
+  const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`aas-organizers:${ip}`));
+  return [...new Uint8Array(digest)].slice(0, 16).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function checkOrganizer(request: Request, env: Env): Promise<Response | null> {
   if (!env.ORGANIZER_PASSWORD) return new Response('The organizer page is not set up yet (no password configured).', { status: 503 });
+  await ensureSchema(env.DB);
+  const client = await clientId(request);
+  const since = Date.now() - LOCKOUT_MINUTES * 60_000;
+  const recent = await env.DB.prepare('SELECT COUNT(*) AS n FROM login_failures WHERE client = ? AND at > ?')
+    .bind(client, since).first<{ n: number }>();
+  if ((recent?.n ?? 0) >= MAX_FAILURES) {
+    return new Response(`Too many wrong passwords. Try again in ${LOCKOUT_MINUTES} minutes.`, {
+      status: 429,
+      headers: { 'Retry-After': String(LOCKOUT_MINUTES * 60) },
+    });
+  }
+
   const header = request.headers.get('Authorization') ?? '';
   let password = '';
   try {
@@ -202,6 +256,14 @@ function checkOrganizer(request: Request, env: Env): Response | null {
     /* malformed header */
   }
   if (password && timingSafeEqual(password, env.ORGANIZER_PASSWORD)) return null;
+
+  // Only a wrong password counts as a failure (the browser's first visit sends none).
+  if (password) {
+    await env.DB.batch([
+      env.DB.prepare('INSERT INTO login_failures (client, at) VALUES (?, ?)').bind(client, Date.now()),
+      env.DB.prepare('DELETE FROM login_failures WHERE at < ?').bind(Date.now() - 24 * 3600_000),
+    ]);
+  }
   return new Response('Organizer password required.', {
     status: 401,
     headers: { 'WWW-Authenticate': 'Basic realm="AAS organizers", charset="UTF-8"' },

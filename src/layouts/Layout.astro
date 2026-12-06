@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { site } from '../lib/content';
 import { getMenuLinks } from '../lib/pages';
 import { themeCss } from '../lib/themes';
+import { createHash } from 'node:crypto';
 
 interface Props {
   title: string;
@@ -31,6 +32,11 @@ const navLinks = [
 // Extra pages set to "Footer" in Pages CMS
 const footerLinks = await getMenuLinks('footer');
 
+// The colour theme is a small inline <style>; register its hash so the page's
+// Content-Security-Policy (astro.config.mjs) allows it and nothing else.
+const themeStyle = themeCss(site.theme);
+Astro.csp?.insertStyleHash(`sha256-${createHash('sha256').update(themeStyle).digest('base64')}`);
+
 const isActive = (href: string) => {
   if (href === '/') return currentPath === '/';
   return currentPath.startsWith(href);
@@ -46,7 +52,7 @@ const isActive = (href: string) => {
 
 	<link rel="icon" type="image/jpeg" href="/aas-logo.jpg" />
     <title>{title} | {site.organizationName}</title>
-    <style is:inline set:html={themeCss(site.theme)}></style>
+    <style is:inline set:html={themeStyle}></style>
   </head>
   <body class="flex min-h-screen flex-col bg-page text-slate-900 antialiased">
     <!-- Accessibility Skip Link -->

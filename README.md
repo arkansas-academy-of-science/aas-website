@@ -36,3 +36,10 @@ When you add or rename a field in `.pages.yml`, make the same change in `src/lib
 - **Server code:** `worker/index.ts` (Cloudflare Worker). Submissions are stored in the D1 database `aas-website-db` (binding `DB` in `wrangler.jsonc`). "Remove" hides a submission; it is not erased and its reference number is never reused.
 - **Spam check:** Cloudflare Turnstile. The public site key is in `src/lib/settings.ts`; the secret is the `TURNSTILE_SECRET_KEY` Worker secret. When the domain moves, make sure the new hostname is listed on the Turnstile widget.
 - **Test locally:** create `.dev.vars` with `ORGANIZER_PASSWORD=...`, run `npm run build`, then `npx wrangler dev --local`. The spam check is skipped on localhost only.
+
+## Security
+
+- **Browser security rules:** `astro.config.mjs` (`security.csp`) makes Astro add a Content-Security-Policy to every page that lists the exact scripts and styles allowed. `public/_headers` adds the other standard headers (no framing by other sites, HTTPS only, no MIME sniffing). The Worker sends the same headers on the pages it builds. If a new page needs an outside script, add its address to `scriptDirective.resources`.
+- **Organizer password:** 5 wrong passwords from the same visitor lock them out for 15 minutes. Visitor addresses are stored only as one-way fingerprints and cleared after a day.
+- **Dependency updates:** `.github/dependabot.yml` opens a monthly pull request when updates are available. Merge it once the "Check site" run on it is green. Turn on *Dependabot alerts* and *Dependabot security updates* in the repository's Settings → Advanced Security.
+- **Accounts:** require two-factor sign-in for the GitHub organization and every Cloudflare user; keep at least two admins on each.
